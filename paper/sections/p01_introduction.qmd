@@ -1,0 +1,30 @@
+# Introduction {#sec-intro}
+
+## Ear, nose and throat disease and the national health insurance
+
+**Ear, nose and throat (ENT) disease is common, and hearing loss alone affects about one person in five worldwide.** The Global Burden of Disease Study 2019 estimated that `r N$gbd_n$text` people, or `r N$gbd_pct$text` of the world population, had hearing loss and that `r N$gbd_old$text` of people with hearing loss were older than 50 years [@gbd2021]. Otitis media is a leading cause of health care visits and preventable hearing loss. The 2005 Global Burden of Disease estimates put annual cases at `r N$mon_aom$text` for acute otitis media and `r N$mon_csom$text` for chronic suppurative otitis media [@monasta2012]. A survey of `r N$ang_n$text` school children in six areas of Indonesia found chronic suppurative otitis media in `r N$ang_rural$text` of rural children compared with `r N$ang_urban$text` of urban children [@anggraeni2014]. Among the children, otitis media accounted for `r N$ang_hl$text` of all hearing loss [@anggraeni2019].
+
+**Dizziness and vertigo bring many people to health services, and the diagnosis behind the symptom is often not an ear disease.** A neurotologic survey found a one-year vertigo prevalence of `r N$neu_vert$text` in the general population [@neuhauser2007]. In a national sample of emergency department visits in the United States, `r N$nt_oto$text` of visits for dizziness received an otologic or vestibular diagnosis, and patients with dizziness underwent imaging more often than other patients (`r N$nt_img$text` compared with `r N$nt_img_c$text`) [@newmantoker2008].
+
+**Surgery is a small part of ear, nose and throat care, and tonsillectomy is the largest part.** A clinical practice guideline for children counted `r N$mit_n$text` ambulatory tonsillectomies a year among children younger than 15 years in the United States and described the indications for tonsillectomy [@mitchell2019]. In Scotland, rates of grommet insertion and tonsillectomy in children varied across health boards within one health system, and the grommet insertion rate was lower in more deprived areas [@bisset1994].
+
+**The national health insurance scheme pays for most ear, nose and throat care in Indonesia, and little is known from JKN claims about the care.** The social security agency BPJS Kesehatan has operated *Jaminan Kesehatan Nasional* (JKN) since 2014, and the scheme now covers most of the population [@agustina2019; @mboi2018]. Programme managers at BPJS Kesehatan and the Ministry of Health need to know how many members JKN serves for ear, nose and throat disease, which conditions bring members to care, how much surgery JKN pays for, what care costs and whether access is equal between members and between provinces.
+
+## What claims can and cannot show
+
+**Claims describe only members who reach a covered service.** A member appears in claims only when a facility records an ear, nose or throat diagnosis or an operation and submits a claim. Claims omit members with symptoms who do not seek care, members treated outside the scheme and members whose diagnosis was never coded. The served population therefore sets a lower bound on the number of members with the disease. Hearing aids and cochlear implants are not fee-for-service claim items in JKN, so the main treatment of a major ear, nose and throat disability leaves no claim. Claims contain no audiogram or symptom score and no record of medicines separate from other services.
+
+**The BPJS Kesehatan Sample Data support a national description of ear, nose and throat care.** The data include a sample of members and claims for sampled members from 2015 to 2024, with weights to project the sample to all members [@fatimah2025]. The paper uses the regular sample, a one per cent household sample, and follows the same members through primary-care and hospital claims for ten years.
+
+## Research questions
+
+The paper answers eight questions. Each question has one results section and links to the hypotheses in @sec-framework.
+
+1. **Size and trend.** How many members does JKN serve for ear, nose and throat disease each year, and how has the number changed from 2015 to 2024?
+2. **Profile and geography.** Which conditions bring members to care, who are the patients by sex, age, membership segment and island, and where do the patients live?
+3. **Pathway and service use.** Through which level of care do patients enter, how do patients move between primary care and hospital, and how often is the hospital reached through a referral or through the emergency department?
+4. **Conditions.** How do otitis media, hearing loss and vertigo appear in claims, and how often is middle-ear disease already chronic when recorded?
+5. **Surgery.** How much ear, nose and throat surgery does the scheme pay for, which operations, how often as a day case, how soon after diagnosis and in which provinces?
+6. **Hospital stay, outcomes and comorbidity.** How long do patients stay in hospital, how many die in hospital and which other conditions accompany ear, nose and throat disease?
+7. **Cost.** What does the scheme pay, for which services, for which patients and for which case-mix groups?
+8. **Inequality.** Do membership segments and provinces reach ear, nose and throat care and surgery at the same rate?

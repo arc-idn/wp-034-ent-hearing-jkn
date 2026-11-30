@@ -1,0 +1,44 @@
+{
+ "tree": [
+  [
+   "code/R/arc_equity.R",
+   "5 contact",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "paper/sections/p05_methods.qmd",
+   "two consecutive hospital contacts",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "paper/sections/p06_results.qmd",
+   "single admissions",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "paper/sections/p06_results.qmd",
+   "two consecutive hospital contacts",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ]
+ ],
+ "render": [
+  [
+   "text",
+   "two consecutive hospital contacts",
+   "contacts is the number of days between",
+   "reviewed 29 Nov 2026: proportion, category, definition or edition number, not a count of people"
+  ],
+  [
+   "text",
+   "two consecutive hospital contacts",
+   "interval is the number of days between",
+   "reviewed 29 Nov 2026: proportion, category, definition or edition number, not a count of people"
+  ],
+  [
+   "text",
+   "single admissions",
+   "). The expensive events are",
+   "reviewed 29 Nov 2026: proportion, category, definition or edition number, not a count of people"
+  ]
+ ]
+}

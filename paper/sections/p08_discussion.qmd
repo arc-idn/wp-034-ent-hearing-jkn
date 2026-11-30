@@ -1,0 +1,47 @@
+# Discussion {#sec-discussion}
+
+## Principal findings {#sec-discussion-main}
+
+**JKN claims show a rapid rise in the number of members served for ear, nose and throat disease. Most members are served in primary care, mainly for balance and middle-ear conditions, and an operation occurs in about one case in forty.** The served rate more than doubled between 2015 and 2024, fell during the pandemic years, then rose above the 2019 level. Vertigo and inner-ear disease together with otitis media account for more than half of patients, while hearing loss accounts for about one patient in thirty. Tonsil and adenoid work accounts for most surgery, mainly at the lowest case-mix tier, and the day-case share is rising from a low base. Inpatient claims make up one in ten claims and account for most spending. The paper also finds large differences in access. Salaried members are served at more than three times the rate of subsidised members, and the gap is wider for surgery. Between provinces, the served rate varies more than sevenfold, and the surgical rate varies by an even larger factor.
+
+**The levels in the paper are orders of magnitude, and comparisons carry the findings.** The anchor gate failed: the sample contains about a tenth too many members and about a seventh too few referral visits. A rate based on the weighted counts is therefore about a fifth below the published rate. Every comparison within the sample uses the same displaced scale. The findings compare years, provinces, segments and diagnostic groups.
+
+**The served population is a floor under the disease, and the floor has a particular shape for ear, nose and throat care.** The served population excludes members who do not seek care. A hearing device, a treatment for major ear, nose and throat disability, is not a fee-for-service claim item. A recorded diagnosis of hearing loss therefore counts only diagnostic contact. The recorded share of hearing loss reflects JKN benefit design and the limits of diagnoses in administrative data. The share gives no estimate of the burden of hearing loss.
+
+## Comparison with other studies {#sec-discussion-compare}
+
+**The share of hearing loss in claims is far below the share of hearing loss in global burden estimates.** The Global Burden of Disease Study 2019 estimated hearing loss in about one person in five and attributed a large burden of years lived with disability to hearing loss [@gbd2021]. JKN claims record hearing loss for `r N$strata_hl$text` of patients. The gap is consistent with under-recording of a condition whose treatment is not a claim item. A global analysis of hearing aids estimates that most people who need a hearing aid do not use one [@orji2020]. Claims cannot show whether hearing aid use follows the same pattern in Indonesia.
+
+**Chronic suppurative otitis media forms a large part of middle-ear disease in claims and Indonesian school surveys.** The chronic suppurative form accounts for `r N$csom_pct$text` of patients with an otitis media diagnosis in claims and `r N$ang_csom$text` of children with otitis media in a school survey [@anggraeni2019]. Rural children had a higher prevalence of the chronic suppurative form than urban children [@anggraeni2014]. The claims cannot distinguish rural from urban patients, so a comparison by place is impossible.
+
+**The pandemic fall in the served rate agrees with the fall in otitis media consultations in Dutch primary care.** A cohort study found a fall of more than half in otitis media consultations in the first pandemic year [@hullegie2021]. In JKN, the fall was smaller for consultation than for surgery, consistent with the deferral of elective care.
+
+**The large share of vertigo admissions agrees with patterns of dizziness investigation in other systems.** In United States emergency departments, only a third of visits for dizziness received an otologic or vestibular diagnosis, and imaging was more common than in other visits [@newmantoker2008]. The cohort's largest case-mix groups for head imaging and cerebral infarction are consistent with the same pattern. But the claims do not identify the diagnosis that prompted imaging.
+
+**The JKN day-case share of ear, nose and throat surgery is low compared with the ambulatory practice described in a United States guideline.** The guideline counts tonsillectomy in children as an ambulatory procedure [@mitchell2019]. In JKN, the day-case share of all ear, nose and throat surgery stays below one in four, although tonsil and adenoid work accounts for three fifths of episodes. The paper cannot establish whether the difference reflects clinical practice, the tariff or the supply of day-surgery capacity.
+
+**Other health systems also report variation in surgical rates between areas.** In Scotland, rates of grommet insertion and tonsillectomy varied between health boards [@bisset1994]. Variation between Indonesian provinces is far larger, although the two measures are not comparable. The difference is consistent with a larger barrier between consultation and operation.
+
+## Interpretation by hypothesis {#sec-discussion-hyp}
+
+```{r}
+#| label: tbl-hyp-verdict
+#| tbl-cap: "The seven hypotheses read against the evidence of the claims"
+t_hyp_verdict()
+```
+
+*Note.* The descriptive verdicts involve no test. *Source:* this study.
+
+**The claims support six hypotheses and support one in part.** H1 holds for the rise in the served rate and the pandemic fall. H2 holds: balance and middle-ear conditions are the largest groups, while hearing loss is the smallest. H3 holds for the pattern of conditions by level of care and the early gap in recorded referrals. H4 holds: surgery accounts for one episode per forty patients, mostly tonsil and adenoid work at the minor tier, and the pandemic fall in surgery exceeded the fall in consultation. H6 holds for consultation and surgery. H7 holds for geography, the absence of travel and the wider gap in surgery. H5 holds for the share of inpatient care and the concentration of spending. The nominal fall in the cost of an operation is consistent with the rest of the cost hypothesis but cannot be interpreted in real terms without a deflator. The cost hypothesis is therefore supported in part.
+
+## Limitations {#sec-discussion-limits}
+
+**The anchor gate is the first limit: the paper's levels are not national levels.** The sample roster, visit counts and rates differ in scale from published figures (@sec-data). The published series is wrong for Papua and Papua Barat, and the analysis had no published source for the 2024 membership denominator.
+
+**The second limit is that claims record contact, not disease.** A low served rate in a province or segment may reflect low disease, low access, low diagnostic capacity or incomplete claim submission. Claims cannot distinguish among the possible explanations. Hearing loss treatment leaves no claim. A low share of hearing loss and a high share of vertigo describe the payment system as much as the population.
+
+**The third limit concerns the analytical choices retained in the paper.** Across years, each patient attribute (segment, province and weight) takes the largest value. A patient who changed segments therefore enters the segment with the largest code. Comorbidity uses only the admission diagnosis and secondary-diagnosis text, so the first two years rely on text alone. Crude mortality calculations do not censor members when membership ends. The membership segment is the only proxy for socioeconomic position. The paper reports no confidence interval, and no estimate identifies an effect. Cost is nominal and covers hospital claims only, because capitation pays for primary care.
+
+## Implications for JKN and programme monitoring {#sec-discussion-implications}
+
+**Four indicators would let BPJS Kesehatan and the Ministry of Health monitor ear, nose and throat care from claims.** The served rate by province shows where members do not reach consultation. The surgical rate by province and membership segment shows the second barrier. The day-case share of tonsil and adenoid surgery shows the shift to outpatient care. The share of hospital episodes with a recorded referral shows whether primary care acts as gatekeeper. A fifth measure requires linking claims to device supply to count hearing devices supplied to members diagnosed with hearing loss. Hearing devices are not claim items at present.

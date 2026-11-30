@@ -1,0 +1,17 @@
+# Answers to the research questions {#sec-answers}
+
+**RQ1, size and trend.** Weighted counts of JKN members served for ear, nose and throat disease were `r N$w24$text` in 2024 and `r N$w15$text` in 2015, and the served rate rose from `r N$rate15$text` to `r N$rate24$text` per 100,000 members. The pandemic lowered the rate by `r N$pand_drop$text` in 2020, and the served rate passed the 2019 level in 2023. Vertigo and inner-ear disease grew fastest.
+
+**RQ2, profile and geography.** The largest groups are vertigo and inner-ear disease (`r N$strata_vert$text`) and otitis media (`r N$strata_om$text`), while hearing loss accounts for `r N$strata_hl$text` of patients. Patients are more often women and children than members, and far more often salaried members and members of the higher ward classes. The cumulative served rate is higher in Bali, at `r N$prov_ratio$text` times Papua's rate, and Maluku-Papua is served at less than two fifths of any other island group's rate.
+
+**RQ3, pathway and service use.** Primary care only accounts for `r N$route_fktp$text` of patients. From 2019, about a third of hospital episodes arrive without a recorded referral. Of hospital episodes, `r N$igd24$text` arrive through the emergency department, and referrals stay within the district in `r N$rg_same$text` of records.
+
+**RQ4, conditions.** Among patients with an otitis media diagnosis, `r N$csom_pct$text` have the chronic suppurative form. Claims record hearing loss for few patients, and the number grew `r N$hear_fold$text`-fold. The claims count diagnostic contact for hearing loss and do not record the treatment.
+
+**RQ5, surgery.** The scheme paid for `r N$sv24$text` weighted surgical episodes in 2024, about one for each `r N$pat_per_surg$text` served patients. Tonsil and adenoid work accounts for `r N$st_ton$text` of episodes and the minor tier for `r N$tier_min$text`. The day-case share rose from `r N$dc17$text` to `r N$dc24$text`. The cumulative surgical rate is higher in Bali, at `r N$sprov_ratio$text` times Maluku Utara's rate.
+
+**RQ6, hospital stay, outcomes and comorbidity.** The mean stay is `r N$los_d$text` days in class D hospitals and `r N$los_a$text` days in class A hospitals, and case fatality among inpatient episodes is `r N$cfr$text`. Among patients with a hospital claim, `r N$cc_any$text` have at least one of five tracked conditions recorded, and acute respiratory infection and hypertension are the most frequent.
+
+**RQ7, cost.** Spending on the verified amount rose from IDR `r N$sp15$text` billion in 2015 to IDR `r N$sp24$text` billion in 2024. Inpatient claims account for `r N$cs_inpall_share$text` of spending and the top 10 per cent of patients for `r N$par10$text`.
+
+**RQ8, inequality.** Salaried members are served at `r N$ses_ratio$text` times the nationally subsidised segment's rate and receive surgery at `r N$sg_ratio$text` times the segment's rate. The Kakwani index of ear, nose and throat surgery is `r N$ci_val$text`. The findings rest on comparisons, with levels indicating orders of magnitude.

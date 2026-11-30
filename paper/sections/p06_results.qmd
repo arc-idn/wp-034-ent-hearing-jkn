@@ -1,0 +1,813 @@
+# Results {#sec-results}
+
+## RQ1: How many members does JKN serve, and how has the number changed? {#sec-results-rq1}
+
+### Patients served per year {#sec-rq1-trend}
+
+**The number of members served for ear, nose and throat disease rose from `r N$w15$text` in 2015 to `r N$w24$text` in 2024, and the served rate rose from `r N$rate15$text` to `r N$rate24$text` per 100,000 members.** The weighted number of patients grew `r N$w_fold$text`-fold, while membership grew `r N$mem_fold$text`-fold, so the served rate grew `r N$rate_fold$text`-fold (@tbl-prev-year, @fig-prev-year). The rise in patient numbers therefore reflects both membership growth and a rise in the rate of members reaching care. The analysis had no published source for the 2024 denominator (@sec-data), so the rates support comparisons between years and are not levels.
+
+```{r}
+#| label: tbl-prev-year
+#| tbl-cap: "Served ear, nose and throat prevalence by year (unique patients per year)"
+t_prev_year()
+```
+
+*Note.* The analysis had no published source for the 2024 denominator. Rates divide weighted patients by the published membership of the year. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-prev-year
+#| fig-cap: "**The served rate more than doubled over the decade, with a fall in 2020 and 2021.** Members with at least one ear, nose or throat contact per 100,000 JKN members. The numerator is weighted and the denominator is the published membership. The denominator of 2024 has no published source on disk. Companion: @tbl-prev-year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 5
+f_prev_year()
+```
+
+**The pandemic lowered the served rate by `r N$pand_drop$text` between 2019 and 2020 and by `r N$pand_drop21$text` between 2019 and 2021; the rate passed the 2019 level again in 2023.** The rate was `r N$rate19$text` per 100,000 members in 2019, `r N$rate20$text` in 2020 and `r N$rate21$text` in 2021, before recovering to `r N$rate22$text` in 2022 and `r N$rate23$text` in 2023. The 2024 rate is `r N$above19$text` above the 2019 rate. Most ear, nose and throat contact is outpatient and can be deferred, a pattern consistent with the size of the fall. A Dutch primary-care cohort study also found a large fall in consultations for otitis media and a fall in otitis media incidence in the first pandemic year [@hullegie2021].
+
+### New patients and the stable cohort {#sec-rq1-new}
+
+**Most patients in a year are new to the data, so the series describes a stream of first encounters more than a population under continuing care.** New patients are members whose first observed claim falls in the year. The weighted number of new patients rose from `r N$new16$text` in 2016 to `r N$new24$text` in 2024, and the share of served patients who were new in 2024 was `r N$new_share24$text` (@tbl-incidence, @fig-incidence). Counts of new patients follow the trend for all served patients, so growth reflects patient entry rather than accumulation of the same patients. The observation window opens in 2015, so patients first seen before 2015 count as new on first appearance in the sample, inflating the early years. Results for 2015 are omitted. The series cannot distinguish a true first presentation from a first appearance in a sample beginning in 2015.
+
+```{r}
+#| label: tbl-incidence
+#| tbl-cap: "Incident ear, nose and throat patients by year of first contact (unique patients, first observed ear, nose and throat contact)"
+t_incidence()
+```
+
+*Note.* New patients are members whose first observed claim falls in the year. The table omits 2015 because every patient is new in the first year of the window. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-incidence
+#| fig-cap: "**New patients follow the served patients closely.** Served patients and patients at their first observed contact per 100,000 JKN members, by year. The two series move together, so the rising prevalence is not an accumulation of the same patients. Companion: @tbl-incidence. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 4.8
+f_incidence()
+```
+
+**The closed cohort observed across the whole period is too small to confirm or contradict the main trend.** The stable cohort contains the `r N$n_stable$text` members present in every roster from 2015 to 2024. The weighted number of patients ranges from `r N$stable_lo$text` to `r N$stable_hi$text` per year in the stable cohort, and the cohort's trend differs from the trend in the full series (@tbl-stable). The cohort comprises one and a half per thousand of the roster, all present in every roster, and cannot establish a national trend. The table reports the counts to show the limits of the cohort.
+
+```{r}
+#| label: tbl-stable
+#| tbl-cap: "Served ear, nose and throat patients among members present in every roster, 2015 to 2024 (unique patients per year)"
+t_stable()
+```
+
+*Note.* The stable cohort comprises members present in every roster from 2015 to 2024. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+### Diagnostic groups over time {#sec-rq1-groups}
+
+**Every diagnostic group fell in 2020 and exceeded the 2019 level by 2024, and vertigo and inner-ear disease grew fastest.** Weighted patients with vertigo and inner-ear disease grew `r N$vert_fold$text`-fold between 2015 and 2024, hearing loss `r N$hl_fold$text`-fold and otitis media `r N$om_fold$text`-fold. Other ear, nose and throat disease grew `r N$oth_fold$text`-fold, sinusitis and rhinitis `r N$sin_fold$text`-fold and tonsil and adenoid disease `r N$ton_fold$text`-fold (@tbl-subgrp, @fig-subgrp). The total grew `r N$w_fold$text`-fold. Tonsil and adenoid disease fell furthest in 2020, by `r N$ton_drop20$text`, consistent with the deferral of surgery described in @sec-results-rq5. Hearing loss grew faster than the total but from a very low base, so the growth describes more frequent recording, not more frequent treatment.
+
+```{r}
+#| label: tbl-subgrp
+#| tbl-cap: "Weighted served patients by diagnostic group and year (unique patients per year)"
+t_subgrp()
+```
+
+*Note.* Each patient enters one diagnostic group per year, based on the first ear, nose or throat code found. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-subgrp
+#| fig-cap: "**Every diagnostic group fell in 2020 and rose above its level of 2019 by 2024.** Weighted served patients by diagnostic group, in thousands. Companion: @tbl-subgrp. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 5.6
+f_subgrp()
+```
+
+## RQ2: Which conditions bring members to care, who are the patients and where do the patients live? {#sec-results-rq2}
+
+### Diagnostic composition {#sec-rq2-composition}
+
+**Vertigo and inner-ear disease and otitis media account for more than half of the served patients, and hearing loss accounts for `r N$strata_hl$text`.** Vertigo and inner-ear disease make up `r N$strata_vert$text` of served patients, otitis media and middle-ear disease `r N$strata_om$text`, other ear, nose and throat disease `r N$strata_oth$text`, sinusitis and rhinitis `r N$strata_sin$text`, tonsil and adenoid disease `r N$strata_ton$text` and hearing loss `r N$strata_hl$text` (@tbl-strata, @fig-strata). About one person in five worldwide has hearing loss [@gbd2021], while claims record hearing loss in about one patient in `r N$hl_oneIn$text`. The order is consistent with a payment system that records contact: vertigo produces repeated outpatient contact, whereas the main treatment of hearing loss, a hearing device, is not a fee-for-service claim item.
+
+```{r}
+#| label: tbl-strata
+#| tbl-cap: "Diagnostic composition of the served ear, nose and throat population (unique patients, weighted and raw)"
+t_strata()
+```
+
+*Note.* The first ear, nose or throat code found determines each patient's single diagnostic group. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-strata
+#| fig-cap: "**Vertigo and inner-ear disease, not hearing loss, make up the largest share of the served patients.** Share of the served population by diagnostic group, weighted, 2015 to 2024 pooled. Companion: @tbl-strata. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 4.8
+f_strata()
+```
+
+### Who the patients are {#sec-rq2-who}
+
+**The served population differs from the membership on every characteristic measured.** Women make up `r N$fem_pat$text` of patients, compared with `r N$fem_gen$text` of members. The shares of children aged under 18 years are `r N$u18_pat$text` among patients and `r N$u18_gen$text` among members, while the corresponding shares for people aged 60 years and over are `r N$o60_pat$text` and `r N$o60_gen$text` (@tbl-table1, @fig-table1; denominators in @tbl-table1n). Patients are more often women and children and less often older people than members, although vertigo and hearing loss are conditions of ageing. The oldest group's under-representation is consistent with the segment, ward-class and geographic differences that follow: the axis along which care is distributed appears to be access more than need.
+
+```{r}
+#| label: tbl-table1
+#| tbl-cap: "Characteristics of the served ear, nose and throat population against all JKN members (per cent of column, weighted)"
+t_table1()
+```
+
+*Note.* Percentages use column totals. The all-members column has no diagnostic composition. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: tbl-table1n
+#| tbl-cap: "Denominators behind the characteristics of the served population (unique members, weighted and raw)"
+t_table1n()
+```
+
+*Note.* The denominators are unique members, weighted and raw. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-table1
+#| fig-cap: "**Served patients are more often women and children, and less often aged 60 years or older, than the membership.** Composition of the served patients against all JKN members, weighted. Companion: @tbl-table1. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 5.4
+f_table1()
+```
+
+**Ward class, membership segment and island separate the patients from the members more than sex and age do.** Representation ratios are `r N$rr_c2$text` for ward class II and `r N$rr_c1$text` for class I, whereas the ratio for class III is `r N$rr_c3$text`. The ratio is `r N$rr_ppu$text` for salaried members (PPU), `r N$rr_pbi$text` for both subsidised segments and `r N$rr_pbpu$text` for members who pay their own contribution (PBPU). Maluku-Papua has the most extreme ratio in the table at `r N$rr_mp$text`, with `r N$mem_mp$text` of members and `r N$pat_mp$text` of patients (@tbl-repr, @fig-repr). The sample over-represents class I and class II members and under-represents class III members (@sec-data), in the same direction as the ratios. The tilt is far too small to produce ratios of this size, so the finding stands, but the size of the ratios should be read as an upper bound.
+
+```{r}
+#| label: tbl-repr
+#| tbl-cap: "Representation of each group in ear, nose and throat care relative to its share of membership (ratio of shares)"
+t_repr()
+```
+
+*Note.* A ratio of one means the group's share of patients matches the group's share of membership. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-repr
+#| fig-cap: "**Ward class, membership segment and island separate the served population from the insured population.** Representation ratio: share of served patients divided by share of JKN members. One means proportionate. Companion: @tbl-repr. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 6
+f_repr()
+```
+
+### Islands, provinces and districts {#sec-rq2-geo}
+
+**Five island groups are served at broadly similar rates, and Maluku-Papua is served at less than two fifths of the rate of any of the five groups.** The cumulative served rate is `r N$isl_hi$text` per 100,000 members in Sulawesi, the highest, and `r N$isl_lo5$text` in Bali-Nusa Tenggara, the lowest of the five, against `r N$isl_mp$text` in Maluku-Papua (@tbl-island-rate, @fig-island-rate). Java accounts for `r N$pat_java$text` of patients and `r N$mem_java$text` of members and ranks second by rate, not first. The pattern therefore departs from a smooth west-to-east gradient, with five comparable regions followed by one far below the rest. The weighted patient counts by island group are in @tbl-island in the appendix.
+
+```{r}
+#| label: tbl-island-rate
+#| tbl-cap: "Served ear, nose and throat rate by island group (patients per 100,000 members of the same island)"
+t_island_rate()
+```
+
+*Note.* Only the table includes members with an unknown province. The rate is cumulative over ten years and divides by the weighted roster of the sample. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-island-rate
+#| fig-cap: "**Maluku-Papua is served at less than two fifths of the rate of any other island group.** Cumulative served patients per 100,000 members of the same island group, 2015 to 2024. Members with an unknown province are shown in the table and left out here. Companion: @tbl-island-rate. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 4.6
+f_island_rate()
+```
+
+**The cumulative served rate varies more than sevenfold between provinces, and the spread is the largest inequality the paper measures for consultation.** Bali has the highest rate (`r N$prov_hi$text` per 100,000 members), followed by Kepulauan Riau (`r N$prov_2$text`) and DI Yogyakarta (`r N$prov_3$text`). Papua has the lowest rate (`r N$prov_lo$text`), preceded by Maluku (`r N$prov_lo2$text`) and Nusa Tenggara Timur (`r N$prov_lo3$text`). The ratio of the highest to the lowest rate is `r N$prov_ratio$text` (@tbl-prov-rate, @fig-prov-rate). The sample and published distributions of members match for most provinces, so the ranking uses sound denominators for most provinces. The published source is wrong for Papua and Papua Barat, and the correction confirms that the two provinces stand near the bottom of the ranking. A difference of this size in the rate at which insured people reach care for the same group of conditions, within one scheme and one benefit package, is hard to attribute to disease alone.
+
+```{r}
+#| label: tbl-prov-rate
+#| tbl-cap: "Served ear, nose and throat rate by province, ranked (patients per 100,000 members of the same province)"
+t_prov_rate()
+```
+
+*Note.* Provinces are ranked by the served rate. The rate is cumulative over ten years and divides by the weighted roster of the sample. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-prov-rate
+#| fig-cap: "**The cumulative served rate varies widely between provinces, from Bali at the top to Papua at the bottom.** Cumulative served patients per 100,000 members of the same province, 2015 to 2024. Companion: @tbl-prov-rate. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 8
+f_prov_rate()
+```
+
+**Counts by district are a distribution and are never ranked or mapped, because a one per cent sample thins out below province level.** Over ten years, the median district contributes `r N$dist_med$text` weighted patients and the largest contributes `r N$dist_max$text`, so the distribution is highly skewed. The smallest districts contribute almost nothing, with a minimum of `r N$dist_min$text` (@tbl-district, @fig-district). The distribution supports findings at province level but is too sparse for reliable findings by district.
+
+```{r}
+#| label: tbl-district
+#| tbl-cap: "Distribution of weighted ear, nose and throat patients across 516 districts (unique patients per district, pooled 2015 to 2024)"
+t_district()
+```
+
+*Note.* Districts are described as a distribution and are not ranked or mapped. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-district
+#| fig-cap: "**Most districts contribute few weighted patients over the decade.** Distribution across 516 districts of the weighted number of served patients, 2015 to 2024 pooled. Companion: @tbl-district. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 4.6
+f_district()
+```
+
+**Members register with a primary-care facility close to home, so provincial differences are not produced by travel.** Among members with a registered facility, `r N$mf_prov$text` are registered in the home province and `r N$mf_kab$text` in the home district (@tbl-mfgeo, @fig-mfgeo). The median provincial share registered in the home district is `r N$mf_med$text`. These registration figures bound the geographic findings: provincial gaps do not result from members crossing provincial boundaries for treatment, because almost no members cross provincial boundaries. The appendix gives the share by province in @tbl-mfgeo-prov.
+
+```{r}
+#| label: tbl-mfgeo
+#| tbl-cap: "Alignment between member residence and registered primary-care facility (members with a registered facility)"
+t_mfgeo()
+```
+
+*Note.* Members with a registered primary-care facility only. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-mfgeo
+#| fig-cap: "**In most provinces most members are registered with a primary-care facility in their own district.** Distribution across provinces of the share of members registered with a primary-care facility in their own district. Companion: @tbl-mfgeo-prov. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 4.4
+f_mfgeo()
+```
+
+## RQ3: How do patients enter care and move between primary care and the hospital? {#sec-results-rq3}
+
+### The route into care {#sec-rq3-route}
+
+**Most served patients are seen in primary care only.** Primary care only accounts for `r N$route_fktp$text` of patients, both levels of care for `r N$route_both$text` and the hospital only for `r N$route_fkrtl$text` (@tbl-coverage, @fig-coverage). The hospital-only group deserves attention because these patients reached a hospital without a recorded primary-care contact for ear, nose or throat disease. The group is partly a recording artefact of the early years, because the referral number is almost never recorded before 2018 (@sec-rq3-referral), and partly a possible bypass of the primary-care tier. The claims cannot separate the two explanations.
+
+```{r}
+#| label: tbl-coverage
+#| tbl-cap: "Route into ear, nose and throat care (unique patients, weighted and raw)"
+t_coverage()
+```
+
+*Note.* A patient is counted once, in the route that applies over the decade. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-coverage
+#| fig-cap: "**Most served patients are seen in primary care only.** Route into care, share of the served patients. Companion: @tbl-coverage. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 4.2
+f_coverage()
+```
+
+### Primary care {#sec-rq3-primary}
+
+**The number of patients seen in primary care rose `r N$fk_fold$text`-fold between 2015 and 2024, and primary care sees a different mix of conditions from the hospital.** The weighted primary-care patient count rose from `r N$fk15$text` to `r N$fk24$text`, equivalent to `r N$fk_rate15$text` and `r N$fk_rate24$text` per 100,000 members (@tbl-fktp-year). Shares among primary-care and hospital patients are `r N$fk_hl$text` and `r N$rf_hl$text` for hearing loss and `r N$fk_ton$text` and `r N$rf_ton$text` for tonsil and adenoid disease (@tbl-table1). The two conditions with a procedural pathway are therefore more frequent in hospital, as a working referral system should produce. Other ear, nose and throat disease shows the reverse pattern, accounting for `r N$fk_oth$text` of primary-care patients and `r N$rf_oth$text` of hospital patients. Primary-care contacts by diagnostic group are in @tbl-fktp-dx in the appendix.
+
+```{r}
+#| label: tbl-fktp-year
+#| tbl-cap: "Primary-care patients by year (unique patients with an ear, nose or throat diagnosis in primary care)"
+t_fktp_year()
+```
+
+*Note.* The count uses each patient's largest weight and counts each patient once per year. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+### Hospital setting and service contacts {#sec-rq3-hospital}
+
+**Nine hospital claims in ten are outpatient claims.** There were `r N$set_out$text` weighted outpatient claims and `r N$set_inp$text` weighted inpatient claims (@tbl-setting). In 2024 primary care accounted for `r N$ct_fk24$text` weighted contacts, hospital outpatient clinics for `r N$ct_out24$text` and admissions for `r N$ct_inp24$text`, and inpatient care accounted for a small share every year (@tbl-util-year, @fig-util). Private facilities delivered `r N$own_priv$text` of the weighted hospital claims and public facilities `r N$own_pub$text` (@tbl-ownership). Primary-care contacts are contact rows and hospital contacts are claims, so all three counts measure events rather than patients.
+
+```{r}
+#| label: tbl-setting
+#| tbl-cap: "Referral ear, nose and throat claims by setting (claims)"
+t_setting()
+```
+
+*Note.* Counts are weighted claims at the referral level. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: tbl-util-year
+#| tbl-cap: "Weighted ear, nose and throat service contacts by year and level of care (visits and claims)"
+t_util_year()
+```
+
+*Note.* Primary-care contacts are contact rows and hospital contacts are claims. The columns count events rather than patients. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-util
+#| fig-cap: "**Primary-care contacts and hospital outpatient contacts carry the volume, and inpatient contacts form a thin band.** Weighted contacts by level of care and year. Primary-care contacts are contact rows; hospital contacts are claims. Companion: @tbl-util-year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 5
+f_util()
+```
+
+```{r}
+#| label: tbl-ownership
+#| tbl-cap: "Ear, nose and throat referral claims by facility ownership (claims)"
+t_ownership()
+```
+
+*Note.* The category other contains a few claims with ownership unrecorded. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+### Referral {#sec-rq3-referral}
+
+**Recorded referral rose from nothing in 2015 and 2016 to about two thirds of hospital episodes and then stopped rising.** The share of hospital episodes with a recorded primary-care referral is `r N$ref15$text` in 2015 and 2016, `r N$ref17$text` in 2017 and `r N$ref18$text` in 2018, and ranges from `r N$ref_lo$text` to `r N$ref_hi$text` in every year from 2019 (@tbl-referral-rate, @fig-referral). The first three values reflect a field that was almost never filled, not a fact about behaviour. The plateau from 2019 is interpretable and shows about a third of hospital episodes still had no recorded referral even after the field was in use. Among referral records, private primary clinics are the largest source (`r N$refr_clinic$text`), followed by public health centres (`r N$refr_pusk$text`), general practitioners (`r N$refr_gp$text`) and hospitals (`r N$refr_hosp$text`), with hospital referrals representing onward referral between facilities rather than gatekeeping (@tbl-referrer).
+
+```{r}
+#| label: tbl-referral-rate
+#| tbl-cap: "Share of referral ear, nose and throat episodes arriving through a recorded primary-care referral (referral episodes)"
+t_referral_rate()
+```
+
+*Note.* The values of 2015 and 2016 reflect a field that was almost never filled. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-referral
+#| fig-cap: "**The recorded referral share rises from nothing in 2015 and 2016 to about two thirds and then stops rising.** Share of hospital episodes with a recorded primary-care referral. The zero values of 2015 and 2016 are a recording gap and not an absence of referral. Companion: @tbl-referral-rate. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 4.6
+f_referral()
+```
+
+```{r}
+#| label: tbl-referrer
+#| tbl-cap: "Type of referring facility (referral records)"
+t_referrer()
+```
+
+*Note.* The category other combines several small types of facility. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+**Referral is local.** Of `r N$rg_tot$text` referral records, `r N$rg_same$text` stay in the district, `r N$rg_cross_kab$text` cross a district boundary and `r N$rg_cross_prov$text` cross a province boundary (@tbl-referral-geo). Local referrals, together with registration close to home (@sec-rq2-geo), argue against travel for treatment as an explanation for low provincial rates. The provinces with low rates do not export patients in noticeable numbers, and the claims suggest that the contacts do not occur.
+
+```{r}
+#| label: tbl-referral-geo
+#| tbl-cap: "Geography of referral (referral records)"
+t_referral_geo()
+```
+
+*Note.* Referral records with a recorded referring facility and a recorded district. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+### Emergency arrival and the interval between contacts {#sec-rq3-emergency}
+
+**About one hospital episode in twenty arrives through the emergency department, and the share changes little.** The emergency share rose from `r N$igd15$text` in 2015 to `r N$igd24$text` in 2024 and peaked at `r N$igd_peak$text` in 2023 (@tbl-emergency, @fig-emergency). The share is too stable to indicate a change in access to routine care. The median interval between consecutive hospital contacts of the same patient is `r N$gap_med$text` days, and `r N$gap_365$text` of intervals exceed one year (@tbl-visitgap). A median interval of nine days describes short bursts of contact rather than continuing care, a pattern that agrees with the finding that most patients in a year are new to the data (@sec-rq1-new).
+
+```{r}
+#| label: tbl-emergency
+#| tbl-cap: "Ear, nose and throat referral episodes arriving through emergency (referral episodes)"
+t_emergency()
+```
+
+*Note.* Emergency episodes are hospital episodes that arrived through the emergency department. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-emergency
+#| fig-cap: "**The emergency share of hospital episodes stays close to one episode in twenty.** Share of ear, nose and throat hospital episodes that arrive through the emergency department. Companion: @tbl-emergency. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 4.4
+f_emergency()
+```
+
+```{r}
+#| label: tbl-visitgap
+#| tbl-cap: "Intervals between consecutive ear, nose and throat contacts (intervals between contacts of the same patient)"
+t_visitgap()
+```
+
+*Note.* The interval is the number of days between two consecutive hospital contacts of the same patient. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+## RQ4: How do otitis media, hearing loss and vertigo appear in claims? {#sec-results-rq4}
+
+### Otitis media and the chronic suppurative form {#sec-rq4-otitis}
+
+**Children are `r N$om_peds$text` of the patients with otitis media or middle-ear disease, only modestly more than the share of children among all served patients.** Of `r N$om_n$text` patients with otitis media or middle-ear disease, `r N$om_u18$text` were younger than 18 years (@tbl-otitis), against `r N$u18_pat$text` of all served patients. A survey of Indonesian school children aged 6 to 15 years found otitis media in `r N$ang_om$text` of the children [@anggraeni2019]. Claims cannot show what share of children with otitis media reach care recorded in a claim. A low paediatric share could reflect under-use of care for children as well as a different age profile of the disease.
+
+```{r}
+#| label: tbl-otitis
+#| tbl-cap: "Otitis media and middle-ear disease, paediatric share (unique patients)"
+t_otitis()
+```
+
+*Note.* Otitis media and middle-ear disease are the codes H65 to H75. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+**Nearly half of the patients with a coded otitis media diagnosis have the chronic suppurative form.** Of `r N$csom_n$text` patients with any otitis media diagnosis, `r N$csom_csom$text` (`r N$csom_pct$text`) carry a diagnosis of chronic suppurative otitis media (@tbl-csom, @fig-csom). In the Indonesian school survey, `r N$ang_csom$text` of the children with otitis media had the chronic suppurative form [@anggraeni2019], so chronic disease was a large part of otitis media in both sources. Acute episodes are often managed without a hospital diagnosis, so claims may over-represent the chronic form. Chronic suppurative otitis media accounted for most disabling hearing loss in the school survey [@anggraeni2019], so the finding points to a pathway that may be preventable.
+
+```{r}
+#| label: tbl-csom
+#| tbl-cap: "Chronic suppurative otitis media within the otitis population (unique patients)"
+t_csom()
+```
+
+*Note.* Chronic suppurative otitis media is among the patients with any otitis media diagnosis. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-csom
+#| fig-cap: "**Nearly half of the patients with a coded otitis media diagnosis have the chronic suppurative form.** Share of patients with a coded otitis media diagnosis who carry the chronic suppurative form. Companion: @tbl-csom. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 3.8
+f_csom()
+```
+
+### Hearing loss {#sec-rq4-hearing}
+
+**Hearing loss is the smallest served group, and the number of patients grew fast from a low base.** Weighted patients with hearing loss rose from `r N$hear15$text` in 2015 to `r N$hear24$text` in 2024, equivalent to `r N$hear_r15$text` and `r N$hear_r24$text` per 100,000 members (@tbl-hearing-year, @fig-hearing). The series counts any hearing-loss diagnosis, whereas the diagnostic groups in @tbl-subgrp assign each patient to one group. Patients span the adult ages: `r N$hear_a1839$text` of weighted patients are aged 18 to 39 years, `r N$hear_a4059$text` are aged 40 to 59, `r N$hear_a60$text` are aged 60 and over and `r N$hear_u18$text` are younger than 18 (@tbl-hearing-age). The share of patients aged 60 and over exceeds the share of members aged 60 and over (`r N$o60_gen$text`), but claims cannot show how much hearing loss among older people goes unrecorded. Worldwide, `r N$orji_need$text` people need a hearing aid, and `r N$orji_unmet$text` of those people do not use one [@orji2020]. Claims count diagnostic contact. The paper can report how many members have recorded hearing loss, but not how many received help.
+
+```{r}
+#| label: tbl-hearing-year
+#| tbl-cap: "Served hearing-loss patients by year (unique patients)"
+t_hearing_year()
+```
+
+*Note.* Hearing loss is the codes H90 and H91 on any diagnosis field. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: tbl-hearing-age
+#| tbl-cap: "Served hearing-loss patients by age group (unique patients, pooled 2015 to 2024)"
+t_hearing_age()
+```
+
+*Note.* Age is the age at the first year of observation. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-hearing
+#| fig-cap: "**Hearing loss rose faster than the served rate overall but stays far smaller than vertigo.** Served patients per 100,000 JKN members, by diagnostic group. Companion: @tbl-hearing-year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 5
+f_hearing()
+```
+
+### Vertigo and inner-ear disease {#sec-rq4-vertigo}
+
+**Vertigo and inner-ear disease are the largest group, and the group generates the most admissions.** The weighted patient count rose from `r N$vert15$text` in 2015 to `r N$vert24$text` in 2024, equivalent to `r N$vert_r15$text` and `r N$vert_r24$text` per 100,000 members (@tbl-vertigo). The annual trend follows the pattern for the whole cohort. The group had `r N$los_vert_n$text` inpatient episodes with a mean stay of `r N$los_vert_mean$text` days, which is `r N$los_vert_x$text` times the number of inpatient episodes of the next largest group (@sec-rq6-stay). Vertigo and inner-ear disease, largely managed by symptom control and investigation, account for the most ear, nose and throat admissions, a finding about service design as much as disease. In United States emergency departments, only a third of visits for dizziness received an otologic or vestibular diagnosis, and patients with dizziness were imaged more often than other patients [@newmantoker2008].
+
+```{r}
+#| label: tbl-vertigo
+#| tbl-cap: "Served vertigo and inner-ear patients by year (unique patients)"
+t_vertigo()
+```
+
+*Note.* Vertigo and inner-ear disease are the codes H80 to H83. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+## RQ5: How much surgery does the scheme pay for, and which operations? {#sec-results-rq5}
+
+### Volume {#sec-rq5-volume}
+
+**Weighted surgical episodes rose from `r N$sv17$text` in 2017 to `r N$sv24$text` in 2024, and the pandemic cut the surgical rate more than the served rate.** The rate per million members rose from `r N$svr17$text` in 2017 to `r N$svr24$text` in 2024, an increase of `r N$svr_rise$text` (@tbl-surg-vol, @fig-surg-vol). The surgical rate fell from `r N$svr19$text` per million in 2019 to `r N$svr20$text` in 2020, a fall of `r N$svr_drop$text`, whereas the served rate fell by `r N$pand_drop$text` in the same year. Elective surgery is the most deferrable ear, nose and throat care, and the data show that surgery was deferred on a large scale. The surgical rate passed the 2019 level again only in 2024. The weighted count of operated patients is smaller than the episode count because some patients undergo more than one operation in a year.
+
+```{r}
+#| label: tbl-surg-vol
+#| tbl-cap: "Ear, nose and throat surgery volume by year (surgical episodes and unique operated patients)"
+t_surg_vol()
+```
+
+*Note.* The case-mix field is numeric before 2017, so the surgical series begins in 2017. The weighted count includes each operated patient once per year. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-surg-vol
+#| fig-cap: "**Surgical episodes per million members rose after 2017, with a deep fall in 2020 and 2021.** Ear, nose and throat surgical episodes per million JKN members. The series cannot begin before 2017, because the case-mix field is numeric before then and the procedure family cannot be read from it. Companion: @tbl-surg-vol. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 5
+f_surg_vol()
+```
+
+**Surgery is a small part of the service: about forty served patients for each surgical episode in 2024.** The scheme recorded `r N$w24$text` weighted patients and `r N$sv24$text` weighted surgical episodes in 2024, a ratio of `r N$pat_per_surg$text` patients per episode. JKN ear, nose and throat care consists mainly of consultations with occasional surgery, and the data raise questions about access to outpatient care more than about theatre capacity.
+
+### What is operated {#sec-rq5-type}
+
+**Tonsil and adenoid operations are the largest family, and ear and mastoid operations grew faster.** Tonsillectomy and adenoidectomy make up `r N$st_ton$text` of episodes from 2017 to 2024, ear and mastoid surgery `r N$st_ear$text` and major ear, nose and throat procedures `r N$st_maj$text` (@tbl-surgtype). Tonsil and adenoid episodes rose `r N$st_ton_fold$text`-fold from 2017 to 2024, and ear and mastoid episodes rose `r N$st_ear_fold$text`-fold, so the ear and mastoid share rose from `r N$st_ear17$text` of episodes in 2017 to `r N$st_ear24$text` in 2024 (@tbl-surgtype-year, @fig-surgtype). The table has no separate sinus category because the classification assigns groups naming both mastoid and sinus work to ear and mastoid surgery. The missing category reflects a limit of the classification rather than evidence of no sinus surgery.
+
+```{r}
+#| label: tbl-surgtype
+#| tbl-cap: "Ear, nose and throat surgery by procedure family (surgical episodes, pooled 2017 to 2024)"
+t_surgtype()
+```
+
+*Note.* Sinus operations are assigned to ear and mastoid surgery when the case-mix group names both. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: tbl-surgtype-year
+#| tbl-cap: "Weighted ear, nose and throat surgical episodes by procedure family and year (surgical episodes)"
+t_surgtype_year()
+```
+
+*Note.* Weighted surgical episodes by procedure family and year. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-surgtype
+#| fig-cap: "**Tonsil and adenoid operations are the largest family, and ear and mastoid operations grew faster.** Weighted ear, nose and throat surgical episodes by procedure family. Companion: @tbl-surgtype-year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 5
+f_surgtype()
+```
+
+**Almost all operations are coded at the minor tier.** The minor tier accounts for `r N$tier_min$text` of episodes, the moderate tier for `r N$tier_mod$text` and the major tier for `r N$tier_maj$text` (@tbl-surgtier, @fig-surgtier). The case-mix severity tier classifies operations primarily for payment, so the distribution says more about payment than clinical severity.
+
+```{r}
+#| label: tbl-surgtier
+#| tbl-cap: "Ear, nose and throat surgery by case-mix severity tier (surgical episodes)"
+t_surgtier()
+```
+
+*Note.* The tier is the severity class of the case-mix group. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-surgtier
+#| fig-cap: "**Almost all ear, nose and throat operations are coded at the minor tier.** Share of surgical episodes by case-mix severity tier. Companion: @tbl-surgtier. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 4
+f_surgtier()
+```
+
+### Day-case surgery {#sec-rq5-daycase}
+
+**The share of operations done as day cases rose from `r N$dc17$text` in 2017 to `r N$dc24$text` in 2024, with a plateau between.** The share was `r N$dc19$text` in 2019, `r N$dc20$text` in 2020 and `r N$dc21$text` in 2021, fell to `r N$dc22$text` in 2022 and `r N$dc23$text` in 2023, and rose to `r N$dc24$text` in 2024 (@tbl-daycase, @fig-daycase). The dip of 2022 and 2023 coincides with the recovery of inpatient surgery, so the day-case share of the pandemic years may have been partly forced by pressure on beds. The United States guideline counts tonsillectomy in children as an ambulatory procedure [@mitchell2019]. The day-case share of ear, nose and throat surgery in JKN remains low although tonsil and adenoid work accounts for `r N$st_ton$text` of episodes. The cost per claim shows what the shift is worth (@sec-rq7-category).
+
+```{r}
+#| label: tbl-daycase
+#| tbl-cap: "Ear, nose and throat surgery performed as day-case (surgical claims)"
+t_daycase()
+```
+
+*Note.* A day case is a surgical claim with the outpatient service type. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-daycase
+#| fig-cap: "**The day-case share of ear, nose and throat surgery rose from 2017 to 2024, with a plateau between.** Share of surgical claims delivered in the outpatient setting. Companion: @tbl-daycase. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 4.8
+f_daycase()
+```
+
+### From diagnosis to operation {#sec-rq5-dx}
+
+**About three in ten patients with a tonsil or adenoid diagnosis are operated on, with a median of seven days between the diagnosis claim and the operation.** Of `r N$dx_n$text` patients with a tonsil or adenoid diagnosis, `r N$dx_op$text` (`r N$dx_pct$text`) were operated on (@tbl-dxsurg). The median interval of `r N$dx_med$text` days is short for elective surgery. The diagnosis is probably recorded at or near the surgical decision, so the interval measures the sequence of records more than waiting time. The share operated is the more interpretable measure, and the claims suggest that seven in ten patients with the diagnosis are managed without an operation.
+
+```{r}
+#| label: tbl-dxsurg
+#| tbl-cap: "Tonsil and adenoid pathway, diagnosis to operation (unique patients, raw sample)"
+t_dxsurg()
+```
+
+*Note.* The interval runs from the first tonsil or adenoid diagnosis to the first tonsil or adenoid operation. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+### Where surgery happens {#sec-rq5-geo}
+
+**The cumulative surgical rate varies `r N$sprov_ratio$text`-fold between provinces, against `r N$prov_ratio$text`-fold for consultation.** Bali has the highest rate (`r N$sprov_hi$text` episodes per 100,000 members for 2017 to 2024) and Maluku Utara the lowest (`r N$sprov_lo$text`) (@tbl-surg-prov, @fig-surg-prov). JKN members in Maluku Utara receive ear, nose and throat surgery at a small fraction of the rate in Bali. The wider provincial spread for surgery than for consultation is consistent with a second barrier between consultation and operation. The claims cannot distinguish among the supply of surgeons and theatres, the referral pathway and differences in need as explanations.
+
+```{r}
+#| label: tbl-surg-prov
+#| tbl-cap: "Ear, nose and throat surgery rate by province, ranked (surgical episodes per 100,000 members)"
+t_surg_prov()
+```
+
+*Note.* Provinces are ranked by the surgical rate, cumulative over 2017 to 2024. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-surg-prov
+#| fig-cap: "**Surgical rates vary even more between provinces than consultation rates.** Surgical episodes per 100,000 members of the same province, 2017 to 2024. Companion: @tbl-surg-prov. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 8
+f_surg_prov()
+```
+
+**An inpatient operation has a short stay, which is the strongest argument in the data for day-case delivery.** The `r N$sl_n$text` inpatient surgical episodes had a mean stay of `r N$sl_mean$text` days, a median of `r N$sl_med$text` and a 90th percentile of `r N$sl_p90$text` days (@tbl-surg-los).
+
+```{r}
+#| label: tbl-surg-los
+#| tbl-cap: "Length of stay for inpatient ear, nose and throat surgery (inpatient surgical episodes)"
+t_surg_los()
+```
+
+*Note.* Length of stay is the discharge date minus the admission date. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+## RQ6: How long do patients stay, how many die and what else do patients carry? {#sec-results-rq6}
+
+### Length of stay {#sec-rq6-stay}
+
+**Inpatient stays are short, and the stay varies by condition and by hospital class.** Tonsil and adenoid admissions are the shortest, with a mean of `r N$los_ton_mean$text` days and an interquartile range of `r N$los_ton_iqr$text`, which is the signature of a standardised elective pathway (@tbl-los). Admissions for hearing loss are the longest at `r N$los_hl_mean$text` days, from only `r N$los_hl_n$text` episodes, followed by otitis media at `r N$los_om_mean$text`. The mean stay ranges from `r N$los_d$text` days in class D hospitals to `r N$los_a$text` in class A hospitals, a factor of `r N$los_ratio$text` (@tbl-los-class, @fig-los). Tertiary hospitals receive complicated cases, which explains a difference in the expected direction. The size of the difference is larger than case mix alone comfortably explains, and the claims cannot exclude that length of stay reflects institutional practice as much as patient need.
+
+```{r}
+#| label: tbl-los
+#| tbl-cap: "Length of stay by diagnostic group (inpatient episodes)"
+t_los()
+```
+
+*Note.* The last row holds inpatient episodes whose diagnostic group could not be assigned. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: tbl-los-class
+#| tbl-cap: "Length of stay by hospital class (inpatient episodes)"
+t_los_class()
+```
+
+*Note.* Hospital class follows the classification of BPJS Kesehatan. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-los
+#| fig-cap: "**Mean length of stay is longest in class A hospitals.** Mean length of stay of an ear, nose and throat inpatient episode, by hospital class. Companion: @tbl-los-class. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 4.6
+f_los()
+```
+
+### Mortality {#sec-rq6-mortality}
+
+**Ear, nose and throat conditions rarely kill, and the mortality figures serve as a check on the cohort and not as an outcome of care.** Case fatality among inpatient episodes is `r N$cfr$text`, with `r N$cfr_deaths$text` deaths in `r N$cfr_n$text` episodes, and crude mortality in the cohort is `r N$crude$text`, with `r N$crude_deaths$text` deaths among `r N$n_cohort$text` patients over ten years (@tbl-mortality, @tbl-cfr). A diagnosis of ear, nose or throat disease often appears on claims for patients admitted for other reasons. Case fatality based on those claims therefore does not measure disease lethality. The mortality figures should not be quoted as outcomes of ear, nose and throat care.
+
+```{r}
+#| label: tbl-mortality
+#| tbl-cap: "In-hospital deaths among ear, nose and throat inpatient episodes by year (deaths)"
+t_mortality()
+```
+
+*Note.* The death count uses claims with the discharge status death. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: tbl-cfr
+#| tbl-cap: "Mortality among ear, nose and throat patients (episodes and unique patients)"
+t_cfr()
+```
+
+*Note.* Crude mortality is not censored when membership ends. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+### Comorbidity {#sec-rq6-comorbidity}
+
+**About half of the patients with a hospital claim carry at least one of five tracked conditions.** Comorbidity is read from the hospital claims of the `r N$n_hosp$text` patients with a hospital claim, because the hospital claims of the other `r N$n_fktp_only$text` patients were not scanned. Of the patients, `r N$cc_any$text` carry at least one of the five counted conditions: `r N$cc0$text` carry none, `r N$cc1$text` carry one, `r N$cc2$text` carry two and `r N$cc3$text` carry three or more (@tbl-comorbid-count). Acute respiratory infection is the most frequent condition (`r N$cm_uri$text`), followed by hypertension (`r N$cm_ht$text`), diabetes (`r N$cm_dm$text`) and ischaemic heart disease (`r N$cm_ihd$text`) (@tbl-comorbid, @fig-comorbid). The respiratory conditions fit the pattern of upper-airway disease, whereas the cardiometabolic conditions plausibly reflect the age structure of patients using hospital care. Two or more of the five counted conditions are carried by `r N$cc_two$text` of the patients, and the hospital episodes of these patients are not priced as ear, nose and throat episodes alone.
+
+```{r}
+#| label: tbl-comorbid-count
+#| tbl-cap: "Comorbidity count among ear, nose and throat patients (unique patients)"
+t_comorbid_count()
+```
+
+*Note.* Counted conditions are diabetes, hypertension, acute respiratory infection, asthma and allergic rhinitis. A missing diagnosis does not count as a diagnosis. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: tbl-comorbid
+#| tbl-cap: "Tracked comorbidities among ear, nose and throat patients (unique patients, shares of the patients with a hospital claim)"
+t_comorbid()
+```
+
+*Note.* Shares are of the patients with a hospital claim. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-comorbid
+#| fig-cap: "**Acute respiratory infection and hypertension are the most frequent tracked comorbidities.** Share of patients with a hospital claim who carry each tracked comorbidity anywhere in their hospital claim history. Companion: @tbl-comorbid. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 4.6
+f_comorbid()
+```
+
+## RQ7: What does the scheme pay, and for what? {#sec-results-rq7}
+
+Every rupiah figure in the section uses the verified amount from BPJS Kesehatan (FKL48). Cost figures exclude claims with a missing or zero verified amount. The appendix compares claimed and verified spending by year in @tbl-cost-verified.
+
+### Annual spend {#sec-rq7-annual}
+
+**Spend on the verified amount rose from IDR `r N$sp15$text` billion in 2015 to IDR `r N$sp24$text` billion in 2024, a `r N$sp_fold$text`-fold rise outpacing the `r N$pt_fold$text`-fold rise in patients.** The figures are weighted projections on the scale of the sample (@tbl-cost-year, @fig-cost-year), so the figures support comparisons between years and are not a national budget. Spend per served patient is more informative because the measure removes the effect of cohort growth. Spend per served patient was IDR `r N$pp15$text` in 2015, reached a minimum of IDR `r N$pp_min$text` in `r N$pp_min_yr$text` and was IDR `r N$pp24$text` in 2024 (@fig-cost-perpatient).
+
+```{r}
+#| label: tbl-cost-year
+#| tbl-cap: "Spend by year on the verified amount (claims and rupiah, weighted national projection)"
+t_cost_year()
+```
+
+*Note.* Spend uses the verified amount (FKL48). Cost figures exclude claims with a missing or zero verified amount. Figures are not adjusted for inflation. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-cost-year
+#| fig-cap: "**Weighted spend rose nearly fivefold between 2015 and 2024.** Weighted ear, nose and throat spend on the verified amount (FKL48) by year, billion rupiah. The figures are on the scale of the sample and support comparison between years, not a national total. Companion: @tbl-cost-year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 5
+f_cost_year()
+```
+
+```{r}
+#| label: fig-cost-perpatient
+#| fig-cap: "**Spend per served patient fell in 2016 and in 2020 and was highest in 2023 and 2024.** Weighted spend on the verified amount divided by weighted served patients, thousand rupiah. Not adjusted for inflation. Companion: @tbl-cost-year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 4.6
+f_cost_perpatient()
+```
+
+**The mean cost per claim fell from 2015 to 2020 while the median rose, and the mean rose again after 2021.** Mean cost per claim was IDR `r N$mc15$text` in 2015, IDR `r N$mc20$text` in 2020 and IDR `r N$mc24$text` in 2024, and median cost was IDR `r N$md15$text` in 2015 and IDR `r N$md24$text` in 2024. A falling mean with a rising median means that the distribution compressed, with fewer very expensive claims relative to the typical claim. The reversal after 2021 means that the expensive tail returned. Neither series adjusts for inflation, so the nominal change of `r N$md_chg$text` in the median over the decade cannot show real changes.
+
+### Where the money goes {#sec-rq7-category}
+
+**Inpatient claims carry most of the spend, although inpatient claims are one in ten.** Non-surgical inpatient care is the largest spending category at IDR `r N$cs_inp_bn$text` billion from `r N$cs_inp_n$text` claims, followed by non-surgical outpatient care at IDR `r N$cs_out_bn$text` billion from `r N$cs_out_n$text` claims, inpatient surgery at IDR `r N$cs_si_bn$text` billion from `r N$cs_si_n$text` claims and day-case surgery at IDR `r N$cs_sd_bn$text` billion from `r N$cs_sd_n$text` claims (@tbl-cost-setting, @fig-cost-setting). Inpatient and day-case surgery together account for IDR `r N$cs_surg_bn$text` billion, or `r N$cs_surg_share$text` of the total of IDR `r N$cs_tot$text` billion. Inpatient claims, surgical and non-surgical, account for `r N$cs_inpall_share$text` of spending. The mean cost per claim ranges from IDR `r N$cs_lo$text` for outpatient care to IDR `r N$cs_hi$text` for inpatient surgery, a factor of `r N$cs_factor$text`.
+
+```{r}
+#| label: tbl-cost-setting
+#| tbl-cap: "Spend by category on the verified amount (claims and rupiah, pooled 2015 to 2024)"
+t_cost_setting()
+```
+
+*Note.* Spend is on the verified amount (FKL48), pooled over 2015 to 2024. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-cost-setting
+#| fig-cap: "**Non-surgical inpatient and outpatient claims carry most of the spend.** Weighted spend on the verified amount by category of claim, billion rupiah, 2015 to 2024 pooled. Companion: @tbl-cost-setting. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 4.6
+f_cost_setting()
+```
+
+**A day-case surgical claim costs a small fraction of an inpatient surgical claim.** The mean cost is IDR `r N$dc_cost$text` per day-case surgical claim versus IDR `r N$si_cost$text` per inpatient surgical claim, a ratio of one to `r N$dc_ratio$text`. The groups probably differ in case mix, so the ratio does not measure savings from moving one operation to a day case. The ratio shows the financial stakes of the rise in the day-case share in @sec-rq5-daycase.
+
+### Concentration and case-mix groups {#sec-rq7-concentration}
+
+**A tenth of the patients carry about half of the spend.** The most expensive 1 per cent of patients account for `r N$par1$text` of spending, the top 5 per cent for `r N$par5$text`, the top 10 per cent for `r N$par10$text` and the top 20 per cent for `r N$par20$text` (@tbl-pareto, @fig-pareto). The expensive events are single admissions, not continuing treatment. A policy aimed at ear, nose and throat cost would therefore have to work on the decision to admit, because admission puts a patient in the top decile.
+
+```{r}
+#| label: tbl-pareto
+#| tbl-cap: "Concentration of spend on the verified amount (per cent of patients and per cent of spend)"
+t_pareto()
+```
+
+*Note.* Patients are ranked by their spend on the verified amount. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-pareto
+#| fig-cap: "**A tenth of the patients carry about half of the spend.** Cumulative share of spend on the verified amount against the cumulative share of patients, ranked by spend. The dashed line is proportionality. Companion: @tbl-pareto. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 4.6
+f_pareto()
+```
+
+**The fifteen largest case-mix groups include a large amount of care that is not specific to ear, nose and throat disease.** The largest group by spending covers minor chronic disease generally, at IDR `r N$cbg1_bn$text` billion across `r N$cbg1_n$text` claims. The group is not an ear, nose and throat procedure. Ordinary outpatient follow-up is billed under the group. The top rank shows the case definition captures ear, nose and throat diagnoses on claims in a generic case-mix group. Minor tonsil and adenoid procedures rank second at IDR `r N$cbg2_bn$text` billion across `r N$cbg2_n$text` claims, a mean of IDR `r N$cbg2_mean$text` million per claim. A generic group of other ear, nose and throat procedures ranks third (@tbl-cbg). Among the fifteen largest groups, `r N$cbg_num_n$text` are bare numeric codes from before 2017 (`r N$cbg_num_codes$text`). The descriptive mapping cannot resolve the numeric codes, which account for IDR `r N$cbg_num_bn$text` billion in total. The table retains the groups.
+
+```{r}
+#| label: tbl-cbg
+#| tbl-cap: "Fifteen largest case-mix groups by spend on the verified amount (claims and rupiah)"
+t_cbg()
+```
+
+*Note.* Case-mix groups are shown as recorded; bare numbers are numeric groups from before 2017. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+**The case-mix groups for head imaging and for cerebral infarction are among the largest. The ranking is consistent with investigation of dizziness.** The head computed tomography group accounts for IDR `r N$cbg_ct$text` billion and the minor cerebral infarction group for IDR `r N$cbg_inf$text` billion. The claims carry an ear, nose or throat diagnosis, and a patient with dizziness is probably imaged and examined for stroke. The claims do not identify the diagnosis prompting imaging.
+
+### Cost of surgery {#sec-rq7-surgery}
+
+**The mean cost of a surgical episode fell by `r N$sc_mean_chg$text` between 2017 and 2024, and the median fell by `r N$sc_med_chg$text`.** The mean was IDR `r N$ep17$text` million in 2017 and IDR `r N$ep24$text` million in 2024, and the median was IDR `r N$epm17$text` million and IDR `r N$epm24$text` million (@tbl-surg-cost-ep, @fig-surg-cost). Surgery spending rose from IDR `r N$ss17$text` billion in 2017 to IDR `r N$ss24$text` billion in 2024 (@tbl-surg-cost). The share of surgery in ear, nose and throat spend fell from `r N$sh17$text` to `r N$sh24$text`, because non-surgical volume grew faster. The figures are nominal. General prices rose over the period, so the change in real terms is larger than the nominal change, and no deflator is applied here.
+
+```{r}
+#| label: tbl-surg-cost
+#| tbl-cap: "Surgery spend by year on the verified amount (rupiah, weighted projection)"
+t_surg_cost()
+```
+
+*Note.* Spend is on the verified amount (FKL48). *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: tbl-surg-cost-ep
+#| tbl-cap: "Cost per surgical episode on the verified amount (rupiah per episode, raw sample episodes)"
+t_surg_cost_ep()
+```
+
+*Note.* An episode is one member and one admission date. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-surg-cost
+#| fig-cap: "**The mean cost per surgical episode fell between 2017 and 2024, and the median changed little.** Mean and median cost per surgical episode on the verified amount, million rupiah. Not adjusted for inflation. Companion: @tbl-surg-cost-ep. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 4.8
+f_surg_cost()
+```
+
+## RQ8: Do membership segments reach care and surgery at the same rate? {#sec-results-rq8}
+
+### Consultation {#sec-rq8-consult}
+
+**Salaried members are served at more than three times the rate of the subsidised segments, the clearest inequality signal in the paper.** The served rate per 1,000 members is `r N$ses_ppu$text` for salaried members, `r N$ses_pbpu$text` for members who pay their own contribution, `r N$ses_nw$text` for non-workers, `r N$ses_apbd$text` for locally subsidised members and `r N$ses_apbn$text` for nationally subsidised members (@tbl-ses, @fig-ses). The highest-to-lowest rate ratio is `r N$ses_ratio$text`. Rates for the two subsidised segments are nearly identical, at about a third of the salaried rate. The subsidised segments account for `r N$sub_mem$text` of members and `r N$sub_pat$text` of patients (@fig-segshare). The gradient runs against the subsidy's purpose of removing financial barriers.
+
+```{r}
+#| label: tbl-ses
+#| tbl-cap: "Served ear, nose and throat rate by membership segment (patients per 1,000 members of the segment)"
+t_ses()
+```
+
+*Note.* Rates are cumulative over ten years and divide by the weighted roster of the sample. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-segshare
+#| fig-cap: "**The subsidised segments hold most of the membership and supply about a third of the patients.** Share of served patients against share of JKN members, by membership segment. Companion: @tbl-ses. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 4.4
+f_segshare()
+```
+
+```{r}
+#| label: fig-ses
+#| fig-cap: "**Salaried members reach ear, nose and throat care at more than three times the rate of the subsidised segments.** Cumulative served patients per 1,000 members of the same segment, 2015 to 2024. Companion: @tbl-ses. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 4.6
+f_ses()
+```
+
+### Surgery {#sec-rq8-surgery}
+
+**The gradient is steeper for surgery than for consultation, and the pattern repeats the pattern between provinces.** Salaried members receive `r N$sg_ppu$text` operations per 100,000 members, compared with `r N$sg_apbn$text` for nationally subsidised members, a ratio of `r N$sg_ratio$text` for surgery versus `r N$ses_ratio$text` for consultation (@tbl-ses-surg, @fig-ses-surg). The widening gap is consistent with a barrier between consultation and operation more than at entry into the system. The data cannot show whether a subsidised member who reaches consultation is less likely to have an indication for surgery, less able to reach a surgeon or more often treated without surgery.
+
+```{r}
+#| label: tbl-ses-surg
+#| tbl-cap: "Ear, nose and throat surgery rate by membership segment (surgical episodes per 100,000 members of the segment)"
+t_ses_surg()
+```
+
+*Note.* Rates are cumulative over 2017 to 2024 and divide by the weighted roster of the sample. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: fig-ses-surg
+#| fig-cap: "**The surgical gap between segments is wider than the consultation gap.** Surgical episodes per 100,000 members of the same segment, 2017 to 2024. Companion: @tbl-ses-surg. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection)."
+#| fig-width: 8
+#| fig-height: 4.6
+f_ses_surg()
+```
+
+### Concentration index {#sec-rq8-ci}
+
+**The concentration index of ear, nose and throat surgery is positive, so that surgery is concentrated among the members who are least subsidised.** The Kakwani index is `r N$ci_val$text`, and the inverse-care-law ratio is `r N$icl_val$text`, based on `r N$icl_nonpbi$text` operations per 100,000 among non-subsidised members versus `r N$icl_pbi$text` among subsidised members (@tbl-ci). The index uses the five membership segments in a fixed order as an ordinal proxy for socioeconomic position, the only proxy available in claims. Hart called a pattern in which care is least available where need is greatest the inverse care law [@hart1971]. The claims measure the use of care and not need, so the ratio names the pattern and does not prove it. The sample over-represents the higher entitlement classes relative to the published composition, which tilts the base in the same direction as the gradient. A tilt of that size cannot create a ratio of this size, but the point estimate should be read as an upper bound, and the finding as a large gradient and not a precise coefficient.
+
+```{r}
+#| label: tbl-ci
+#| tbl-cap: "Equity summary for ear, nose and throat surgery (index on the canonical segment ranking)"
+t_ci()
+```
+
+*Note.* The index uses the five membership segments in a fixed order as an ordinal proxy for socioeconomic position. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).

@@ -1,0 +1,4 @@
+"Route","Weighted patients","Raw sample patients","Share (%)"
+"FKTP only",10670210.406974,133425,58.7
+"FKTP + FKRTL",4156723.14852213,54336,22.9
+"FKRTL only",3361105.4762627,40965,18.5

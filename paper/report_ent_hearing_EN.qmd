@@ -1,0 +1,110 @@
+---
+title: "Ear, nose and throat disease in Indonesia's health insurance, 2015-2024"
+subtitle: "Who is served, where the care is delivered, how much surgery is paid for, what the care costs and whether access is equal"
+author: "ARC Research Center, Non-Communicable Diseases"
+date: "2026-11-26"
+date-format: "D MMMM YYYY"
+pagetitle: "Ear, nose and throat disease in Indonesia's health insurance, 2015-2024 | ARC Institute"
+---
+
+```{=html}
+<!--
+==============================================================================
+Ear, nose and throat disease in Indonesia's National Health Insurance (JKN), 2015-2024  (canonical paper, English)
+
+HOW TO RUN IN RSTUDIO
+  1. Open NCD-W-01.Rproj (in the parent folder) in RStudio.
+  2. Open this file, analysis/report_ent_hearing_EN.qmd, and press Render (or run quarto render report_ent_hearing_EN.qmd in the analysis
+     folder). Output: analysis/report_ent_hearing_EN.html. The numbers behind every exhibit go to analysis/outputs/tables/, one workbook of
+     them to analysis/outputs/NCD-W-01_report_tables.xlsx, and the register of every number in the text to analysis/outputs/_numbers.csv.
+     The render takes about four minutes and needs no database and no password.
+  The paper starts from the 67 aggregate tables of the engine run of 5 September 2026 (data/frozen/) and from the hospital claims and the
+  primary-care rows of the 228,726 case patients in data/raw/ (written once by R/00_extract.R, which needs database read access and is run
+  by an authorised person). The render checks the raw claims against the engine before it uses them.
+
+FLOW
+  data/frozen/ent_hearing_jkn_aggregates.rds    the 67 aggregate tables the engine wrote (list A)
+  data/frozen/anchor/                           the anchor gate result against 89 published DJSN values
+  data/published_values.csv                     the 89 published values with workbook, sheet and column
+  data/raw/ent_fkrtl_claims.csv.gz              hospital claims of the case patients with FKL47 and FKL48, from R/00_extract.R
+  data/raw/ent_fktp_rows.csv.gz                 primary-care rows of the case patients, from R/00_extract.R
+  R/02_setup.R                                  packages, options, ARC style (R/arc_style.R)
+  R/03_load.R                                   list A, comorbidity (R/comorbidity.R), cost (R/cost_from_claims.R) and primary-care patients from the raw files, English labels
+  R/04_house.R                                  chart colours, chart theme, helpers that write the numbers behind every exhibit
+  R/05_text_helpers.R, R/06_numbers.R           number register of the text
+  R/07_figures.R, R/08_tables.R                 every figure and every table
+  R/09_workbook.R                               companion workbook
+  sections/*.qmd                                the chapters of the paper
+  references.bib, R/apa.csl                     the sources and their style
+  R/sql_engine/                                 the database engine and the anchor gate that wrote data/frozen (kept for the record)
+  outputs/                                      everything the render writes
+==============================================================================
+-->
+```
+
+```{r}
+#| label: setup
+#| include: false
+# Setup of the render: stops unless the render runs in the analysis folder (Quarto runs the chunks of a document in the folder of the
+# document), then runs the steps of the paper in order. Reads data/frozen/ and data/raw/; writes outputs/.
+stopifnot(file.exists("report_ent_hearing_EN.qmd"))
+source(file.path("R", "02_setup.R"))          # step 2: packages, options, ARC style
+source(file.path("R", "03_load.R"))           # step 3: list A, comorbidity, cost and primary-care patients from the raw files, anchor gate, English labels
+source(file.path("R", "04_house.R"))          # step 4: chart colours, chart theme, helpers of the exhibits
+source(file.path("R", "05_text_helpers.R"))   # step 5: number register, table helper, run information
+source(file.path("R", "06_numbers.R"))        # step 6: every number quoted in the text, registered once
+source(file.path("R", "07_figures.R"))        # step 7: figures
+source(file.path("R", "08_tables.R"))         # step 8: tables
+source(file.path("R", "09_workbook.R"))       # step 9: companion workbook
+knitr::opts_chunk$set(dev = "svglite", fig.ext = "svg", fig.align = "center", out.width = "100%")   # vector figures
+```
+
+::: {.edition-line}
+**Edition 8, 26 November 2026.**
+
+**Author and analysis:** ARC Research Center, Non-Communicable Diseases.
+:::
+
+# Abstract {.unnumbered}
+
+**Background.** Ear, nose and throat (ENT) disease is common, and hearing loss alone affects about one person in five worldwide [@gbd2021; @monasta2012]. The national health insurance scheme, *Jaminan Kesehatan Nasional* (JKN), pays for most ear, nose and throat care in Indonesia. Little is known from JKN claims about the number of members served, the conditions that bring members to care, the surgery the scheme pays for, the cost of care or the equality of access between members and between provinces. The analysis used JKN claims from 2015 to 2024 to describe ear, nose and throat disease. Eight questions covered the size and trend of the served population, patient profile and geography, the pathway into care, the main conditions, surgery, hospital stay and comorbidity, cost, and inequality.
+
+**Methods.** The analysis used the regular sample of the BPJS Kesehatan Sample Data, about one per cent of members, weighted for national projections. A patient was a member with at least one primary-care or hospital claim coded ICD-10 H60 to H95 or J30 to J35, or a hospital claim in an ear, nose and throat surgical case-mix group. The cohort included `r N$n_cohort$text` patients among `r N$n_members$text` members. The analysis described served patients per 100,000 members, the route into care, surgery, length of stay, comorbidity among `r N$n_hosp$text` patients with a hospital claim, hospital spending based on the verified amount, and inequality by membership segment and province. An anchor gate compared the sample with `r N$n_anchor$text` published national values. The descriptive analysis interprets the exhibits against seven hypotheses in the framework.
+
+**Findings.** The weighted number of patients served rose from `r N$w15$text` in 2015 to `r N$w24$text` in 2024, and the served rate rose from `r N$rate15$text` to `r N$rate24$text` per 100,000 members. Vertigo and inner-ear disease accounted for `r N$strata_vert$text` of patients, otitis media for `r N$strata_om$text` and hearing loss for `r N$strata_hl$text`. The primary care only group accounted for `r N$route_fktp$text` of patients. Weighted surgical episodes rose from `r N$sv17$text` in 2017 to `r N$sv24$text` in 2024. Tonsil and adenoid work accounted for `r N$st_ton$text` of episodes, and the day-case share rose from `r N$dc17$text` to `r N$dc24$text`. Hospital spending based on the verified amount rose from IDR `r N$sp15$text` billion in 2015 to IDR `r N$sp24$text` billion in 2024. Inpatient claims accounted for `r N$cs_inpall_share$text` of hospital spending based on the verified amount, and the top 10 per cent of patients for `r N$par10$text`. The cumulative served rate was `r N$prov_ratio$text` times higher in Bali than in Papua. Salaried members were served at `r N$ses_ratio$text` times the rate of the nationally subsidised segment and received surgery at `r N$sg_ratio$text` times the rate. The weighted roster of the sample exceeded the published membership by `r N$gap_abs_lo$text` to `r N$gap_abs_hi$text`, so the weighted levels are orders of magnitude.
+
+**Interpretation.** **JKN claims show a rapidly growing number of members served for ear, nose and throat disease, mostly in primary care, mostly for conditions of balance and of the middle ear, and with unequal access between segments and provinces.** The served rate is a floor under the disease because members who do not seek care and members whose diagnosis is not coded are absent. Hearing aids are not fee-for-service claim items, so the recorded share of hearing loss counts diagnostic contact, not treatment. The gaps between segments and between provinces are both wider for surgery than for consultation. The claims contain no audiogram, symptom score or record of hearing devices. Linking claims to the supply of hearing devices and tracking the served rate, the surgical rate and the day-case share by province and segment would allow monitoring of access to ear, nose and throat care.
+
+**Keywords:** otitis media; hearing loss; vertigo; tonsillectomy; national health insurance; claims data; health care costs; health inequality; Indonesia; JKN
+
+{{< include sections/p01_introduction.qmd >}}
+
+{{< include sections/p02_framework.qmd >}}
+
+{{< include sections/p03_data.qmd >}}
+
+{{< include sections/p05_methods.qmd >}}
+
+{{< include sections/p06_results.qmd >}}
+
+{{< include sections/p08_discussion.qmd >}}
+
+{{< include sections/p09_data_required.qmd >}}
+
+{{< include sections/p11_answers.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+{{< include sections/p10_appendix.qmd >}}
+
+```{r}
+#| label: write-outputs
+#| include: false
+# Closing steps: the register of every number quoted in the text (outputs/_numbers.csv) and the companion workbook
+# (outputs/NCD-W-01_report_tables.xlsx).
+write_numbers()
+write_workbook()
+```

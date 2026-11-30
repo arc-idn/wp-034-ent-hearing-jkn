@@ -1,0 +1,43 @@
+# Conceptual framework and hypotheses {#sec-framework}
+
+## The pathway of a patient with ear, nose or throat disease in claims
+
+**Claims record four steps in a patient's pathway, and the framework states what claims should show at each step.** A member with symptoms first meets the scheme in primary care. A Puskesmas or primary clinic (*fasilitas kesehatan tingkat pertama*, FKTP) receives a capitation payment and diagnoses most patients. A referral then sends the patient to a hospital or another referral facility (*fasilitas kesehatan rujukan tingkat lanjut*, FKRTL). The INA-CBG case-based tariff pays for hospital outpatient clinics, emergency care, admissions and operations. Outcomes appear over the years as further claims, deaths in hospital and cost. @fig-framework shows the steps, the hypotheses from @tbl-hypotheses for each step and the part of the disease unrecorded in claims.
+
+```{r}
+#| label: fig-framework
+#| fig-cap: "**The pathway of care for ear, nose and throat disease in JKN: four steps are recorded in claims and the rest is not.** Conceptual diagram, not an estimated model. Upper row: the steps of the pathway with the hypotheses of @tbl-hypotheses that concern the step. Middle row: what the claims record at the step. Dashed box: what no claim records. Source: this study."
+#| fig-width: 8
+#| fig-height: 4.6
+f_framework()
+```
+
+## Hypotheses
+
+**Seven hypotheses state what the claims should show if the pathway works as clinical practice intends.** The hypotheses, written after earlier results from the same data had been seen, are tested by description only. The paper does not claim prior registration of the hypotheses. The Discussion examines each hypothesis against the evidence (@sec-discussion-hyp).
+
+```{r}
+#| label: tbl-hypotheses
+#| tbl-cap: "Hypotheses, the expectation in claims and the evidence the claims cannot supply"
+tab(data.frame(
+  Hypothesis = c("H1 Served population", "H2 Conditions that reach care", "H3 Primary care and the hospital", "H4 Surgery", "H5 Cost", "H6 Inequality between members", "H7 Geography"),
+  Expectation = c(
+    "The number served rises faster than the membership, and the pandemic fall is deep because most ear, nose and throat contact can be deferred.",
+    "Conditions of balance and of the middle ear dominate the served population, while hearing loss is recorded far less often than its burden suggests because the main treatment, a hearing device, leaves no claim.",
+    "Primary care takes part in the care of most patients, conditions with a procedural pathway concentrate in hospitals, and the recorded referral is incomplete in the early years.",
+    "Surgery is a small part of the service and mostly tonsil and adenoid work at the lowest case-mix tier, day-case surgery grows from a low base, and the pandemic fall in surgery exceeds the fall in consultation.",
+    "Inpatient admissions carry most of the spending, spending is concentrated in few patients, and the cost of an operation does not keep pace with general prices.",
+    "Subsidised segments are served at lower rates than salaried members, and the gap is wider for surgery than for consultation.",
+    "Provinces in the east are served at lower rates than provinces in the west, patients do not travel across provincial boundaries to be treated, and the gap is wider for surgery than for consultation."),
+  `Evidence missing from claims` = c(
+    "Members with symptoms who do not seek care, and members outside the scheme.",
+    "Audiograms, the hearing devices supplied outside the benefit package, and the reason for each contact.",
+    "Referrals at facilities that do not record the referral number; the order of first contact in primary care and in hospital.",
+    "The clinical indication for each operation and the waiting time for elective surgery.",
+    "Costs paid by patients and indirect costs; the cost of medicines in primary care, which is paid by capitation.",
+    "Household wealth: the membership segment is the only proxy.",
+    "Disease frequency by province, the capacity of facilities and the completeness of claim submission."),
+  check.names = FALSE))
+```
+
+*Note.* The hypotheses are discussed in @sec-discussion-hyp. *Source:* this study.

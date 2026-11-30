@@ -1,0 +1,75 @@
+# Appendix {.unnumbered}
+
+## A.1 Detailed tables {#sec-appendix-tables .unnumbered}
+
+**The results cite the tables presented in full below.**
+
+```{r}
+#| label: tbl-island
+#| tbl-cap: "Served ear, nose and throat patients by island group (unique patients)"
+t_island()
+```
+
+*Note.* The denominator is the weighted patient count. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: tbl-mfgeo-prov
+#| tbl-cap: "Share of members registered to a facility in their own district, by province (per cent of members of the province)"
+t_mfgeo_prov()
+```
+
+*Note.* The table uses Statistics Indonesia province codes. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: tbl-fktp-dx
+#| tbl-cap: "Primary-care ear, nose and throat contacts by diagnostic group (contacts, pooled)"
+t_fktp_dx()
+```
+
+*Note.* The table counts contact rows, so patients with several contacts are counted several times. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+```{r}
+#| label: tbl-cost-verified
+#| tbl-cap: "Claimed and verified spending by year (rupiah, weighted national projection; claims, raw sample)"
+t_cost_claimed_verified()
+```
+
+*Note.* FKL47 records the claimed amount and FKL48 records the verified amount. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).
+
+*Note.* The claimed amount (FKL47) and the verified amount (FKL48) differ little, and the study uses the verified amount throughout. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+## A.2 Corrections of the earlier edition {#sec-appendix-corrections .unnumbered}
+
+**The paper corrects two series of the earlier edition and a number of sentences that did not agree with the tables.** The primary-care series counted contact rows and printed the count as patients. The count of weighted operated patients repeated the count of weighted episodes. Every sentence of the earlier text that disagreed with a table is now written from the table. @tbl-corrections lists each change from the printed value to the value now shown.
+
+```{r}
+#| label: tbl-corrections
+#| tbl-cap: "Corrections of the earlier edition, printed value and value now shown"
+t_corrections()
+```
+
+*Note.* The sentences of the earlier edition are quoted as printed. *Source:* this study.
+
+## A.3 Where the exhibits of the earlier edition went {#sec-appendix-map .unnumbered}
+
+**Every table and figure of the earlier edition is kept.** @tbl-exhibit-map lists each exhibit with its place in this paper and the file that holds the numbers behind it.
+
+```{r}
+#| label: tbl-exhibit-map
+#| tbl-cap: "Exhibits of the earlier edition and their place in this paper"
+tab(read.csv("data/exhibit_map.csv", check.names = FALSE, stringsAsFactors = FALSE), align = c("l", "l", "l", "l", "l"))
+```
+
+*Note.* The numbers of the earlier edition are the table numbers of the companion files T01 to T65. *Source:* this study.
+
+{{< include sections/s_codemap.qmd >}}
+
+## A.5 Revision history {#sec-appendix-revision .unnumbered}
+
+```{r}
+#| label: tbl-revision
+#| tbl-cap: "Revision history"
+t_revision()
+```
+
+*Note.* Each edition is identified by the number on the cover. *Source:* this study.

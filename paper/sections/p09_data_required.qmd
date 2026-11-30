@@ -1,0 +1,11 @@
+# Data still required {#sec-data-required}
+
+**The paper names eight gaps in the evidence. The gaps are not estimated.** Each gap concerns an area the paper leaves unaddressed (@tbl-gaps). Linking the claims to hearing-device supply and audiometry would show how many patients with hearing loss are helped. A membership series for 2024 and a cost deflator would put the latest year and the cost of an operation on a defensible scale. With facility identifiers, the analysis could compare the ear, nose and throat surgical rate with the supply of surgeons and theatres. Cluster and stratum identifiers for the sample would allow calculation of standard errors.
+
+```{r}
+#| label: tbl-gaps
+#| tbl-cap: "Named gaps in the evidence"
+t_gaps()
+```
+
+*Note.* None of the stated gaps is estimated. *Source:* this study.

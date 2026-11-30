@@ -1,0 +1,161 @@
+# Data {#sec-data}
+
+## Source and sample
+
+**The exhibits use ENT for ear, nose and throat.** The abbreviation appears only in table headings and chart labels.
+
+**The paper uses the regular sample of the BPJS Kesehatan Sample Data, the only sample with an unbiased time dimension.** The regular sample is a one per cent draw of households with JKN members. The member weight *PSTV15* projects each member to the national membership. The sample contains members' claims at both levels of care from 2015 to 2024. Primary-care claims carry one diagnosis (field *FKP15*). Hospital claims carry an admission diagnosis (*FKL15A*), a primary diagnosis (*FKL16*), secondary and supplementary diagnoses (*FKL17A* and *FKL18*), a secondary-diagnosis text (*SDX*), the INA-CBG case-mix group (*FKL19A*), the claimed amount (*FKL47*) and the amount verified by BPJS Kesehatan (*FKL48*). Membership segment (*PSTV08*), province and ward class come from the member file.
+
+## Cohort and case definition
+
+**Either level of care can contribute patients to the cohort.** A patient is a member with at least one claim in 2015 to 2024 carrying an ear diagnosis in the ICD-10 range H60 to H95 or a nose and throat diagnosis in the range J30 to J35, or with a hospital claim in an ear, nose and throat surgical case-mix group. The analysis searches all five hospital diagnosis fields because the admission diagnosis field is empty in 2015 and 2016. Using only the admission field would omit the first two years of the series and produce a step in the trend beginning in 2017. @tbl-cohort-flow and @fig-cohort trace cohort construction, with `r N$n_cohort$text` patients among `r N$n_members$text` members of the 2024 roster.
+
+```{r}
+#| label: tbl-cohort-flow
+#| tbl-cap: "Cohort construction (unique members, raw sample counts)"
+t_cohort_flow()
+```
+
+*Note.* The analytic cohort includes patients from either the hospital route or the primary-care route, or both. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: fig-cohort
+#| fig-cap: "**Primary care contributes more ear, nose and throat patients to the cohort than hospital claims do.** Unique members at each step of cohort construction, raw sample counts. Companion: @tbl-cohort-flow. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.6
+f_cohort()
+```
+
+**Hospital claims alone would have missed most of the cohort.** The hospital route yields `r N$n_hosp$text` patients, and the primary-care route yields `r N$n_fktp$text` patients, many without a hospital claim. Using hospital claims alone would have missed `r N$n_fktp_only$text` patients, equal to `r N$p_fktp_only$text` of the cohort in the raw sample. The missed patients represent the part of ear, nose and throat care that never reaches a hospital.
+
+**The case-mix group identifies surgery, and no surgical series can begin before 2017.** The sample contains no procedure code. The claim's INA-CBG group identifies the procedure family for tonsil and adenoid work, mastoid and sinus work, middle-ear work and major ear, nose and throat procedures. The case-mix field is numeric before 2017 and descriptive from 2017, so the surgical series begins in 2017. Operations dated 2016, fewer than 10, fall on the boundary. The analysis assigns groups naming both mastoid and sinus work to ear and mastoid surgery, so sinus operations cannot be separated.
+
+**Each patient is assigned to one of six diagnostic groups by the first ear, nose and throat code found.** The groups are otitis media and middle ear (H65 to H75), hearing loss (H90 and H91), vertigo and inner ear (H80 to H83), tonsil and adenoid disease (J35), sinusitis and rhinitis (J30 to J32), and other ear, nose and throat disease (H60 to H62, H92 to H95 and J33 and J34).
+
+## Data checks: the anchor gate
+
+**The anchor gate compares the sample with published national figures before any estimate is read.** Four comparisons underpin every later number. The first compares the weighted member roster of the sample with national JKN membership published by the national social security council (*Dewan Jaminan Sosial Nasional*, DJSN) for 2015 to 2023. The second compares provincial membership shares in 2015. The third compares members' entitlement ward class shares. The fourth compares claim volume with national counts of referral outpatient and referral inpatient visits for the same years.
+
+**The gate holds `r N$n_anchor$text` published values and scores only `r N$gated_n$text`.** Transcription recorded each published value alongside the workbook, sheet and column. Each gated value had a tolerance set before comparison. The gate designates `r N$held_n$text` values as held out, and the analysis calculated the held-out values only after the verdict. A further `r N$nonrepro_n$text` values, the primary-care visit counts, are published for context. The counts cannot be derived from the sample because the sample tables do not separate primary-care visits from capitation records. Membership is compared as a level only for 2021, 2022 and 2023. The sample's member field labels two-year periods for 2015 to 2020. A two-year roster counts every member enrolled at any point in the window, whereas the published figure is a count at year end. The years with two-year rosters are shown but never scored.
+
+**The gate fails, with `r N$gated_ok$text` of `r N$gated_n$text` gated values within the applicable bands and `r N$fam_fail_w$text` of the five families without a gated value inside the band.** @tbl-anchor-summary gives each family's result and worst gap. A test with one altered value confirms the gate can reject a value. When one gated province share within the band was moved to one and a half times the band, the number of passing values fell from `r N$probe_before$text` to `r N$probe_after$text`.
+
+```{r}
+#| label: tbl-anchor-summary
+#| tbl-cap: "Anchor gate result by family (published aggregates)"
+t_anchor_summary()
+```
+
+*Note.* A value is within the band when the relative gap from the published value is no larger than the band set beforehand. *Source:* DJSN published values; BPJS Kesehatan Sample Data, regular sample.
+
+**The weighted roster of the sample is larger than the published membership in every year.** The gap is `r N$gap_mem15$text` in 2015, falls to `r N$gap_mem18$text` in 2018 and lies between `r N$gap_mem_lo$text` and `r N$gap_mem_hi$text` in 2021, 2022 and 2023, the three years with single-year rosters (@tbl-anchor-member, @fig-anchor-member). Both gated years fail, with gaps of `r N$gap_mem21$text` in 2021 and `r N$gap_mem23$text` in 2023. The held-out gap for 2022 was `r N$gap_mem22$text` and would also have failed the gate. Published membership grew by `r N$mem_growth_2123$text` between 2021 and 2023, so a stable excess of about a tenth is not explained by the difference between a spell count and a year-end count.
+
+```{r}
+#| label: tbl-anchor-member
+#| tbl-cap: "National JKN membership, published against the weighted roster of the sample (members)"
+t_anchor_member()
+```
+
+*Note.* The band applies to the two gated years only. *Source:* DJSN published membership; BPJS Kesehatan Sample Data, regular sample.
+
+```{r}
+#| label: fig-anchor-member
+#| fig-cap: "**The weighted member roster of the sample exceeds the published national membership in every year.** Relative gap between the weighted roster of the sample and the DJSN published membership. Dashed lines mark the band applied to the two gated years; grey bars are years with a two-year roster that are not scored. Companion: @tbl-anchor-member. Source: DJSN published membership; BPJS Kesehatan Sample Data, regular sample."
+#| fig-width: 8
+#| fig-height: 5.2
+f_anchor_member()
+```
+
+**The provincial distribution of membership agrees with the published distribution for most provinces.** Of the `r N$prov_n$text` gated province shares, `r N$prov_in$text` fall inside the band of `r N$prov_band$text` (@tbl-anchor-prov, @fig-anchor-prov). The four largest provinces of Java fall inside `r N$java4_max$text`. Five provinces fall outside the band. The gaps of `r N$gap_papua$text` for Papua and `r N$gap_pbarat$text` for Papua Barat point to a transposition in one of the two sources. In the small provinces of Kepulauan Riau (`r N$gap_kepri$text`) and Kalimantan Utara (`r N$gap_kaltara$text`), a one per cent household sample carries a large sampling error. The gap for held-out Sulawesi Selatan is `r N$gap_sulsel$text`.
+
+```{r}
+#| label: tbl-anchor-prov
+#| tbl-cap: "Provincial share of national membership in 2015, the twelve largest disagreements (per cent of national members)"
+t_anchor_prov()
+```
+
+*Note.* Provinces are ordered by the absolute gap. *Source:* DJSN published membership by province; BPJS Kesehatan Sample Data, regular sample.
+
+```{r}
+#| label: fig-anchor-prov
+#| fig-cap: "**Most provinces lie on the line of agreement between the published and the sample share of national membership.** Share of national JKN membership in 2015 by province, published against sample, on logarithmic scales. The dashed line is agreement; labelled provinces fall outside the band. Companion: @tbl-anchor-prov. Source: DJSN published membership by province; BPJS Kesehatan Sample Data, regular sample."
+#| fig-width: 8
+#| fig-height: 5.4
+f_anchor_prov()
+```
+
+**A third source shows that the published provincial series has Papua and Papua Barat transposed.** The published file gives Papua Barat `r N$pb_pub$text` members in 2015 against a provincial population of `r N$pb_pop$text`, implying an impossible coverage of `r N$pb_pubcov$text`. The published file gives Papua `r N$p_pub$text` members against a population of `r N$p_pop$text`, a coverage of `r N$p_pubcov$text`. The sample gives Papua Barat `r N$pb_smp$text` members (`r N$pb_smpcov$text` coverage) and Papua `r N$p_smp$text` members (`r N$p_smpcov$text` coverage), and both coverages are possible (@tbl-papua). The disagreement therefore records an error in the published reference, not in the sample. The two provinces are the lowest in the ranking of served rates in @sec-results-rq2, and the correction confirms that ranking.
+
+```{r}
+#| label: tbl-papua
+#| tbl-cap: "Adjudicating the Papua disagreement against provincial population (members and per cent of provincial population)"
+t_papua()
+```
+
+*Note.* The population and the published and sample membership come from an earlier calculation of the same data, without recalculation for the report. *Source:* DJSN published membership; provincial population 2015; BPJS Kesehatan Sample Data, regular sample.
+
+**The weighted shares by entitlement ward class differ from the published shares.** The published composition for 2015 is `r N$wc_pub1$text` class I, `r N$wc_pub2$text` class II and `r N$wc_pub3$text` class III. The weighted roster gives corresponding sample shares of `r N$wc_smp1$text`, `r N$wc_smp2$text` and `r N$wc_smp3$text` (@tbl-anchor-class, @fig-anchor-class). Class I is over-represented by `r N$wc_gap1$text` in relative terms and class III is under-represented by `r N$wc_gap3$text`, both outside the band of `r N$wc_band$text`. The largest gap is `r N$wc_gap2$text` for held-out class II. The sample therefore holds too many members of the higher entitlement classes and too few members of the subsidised majority.
+
+```{r}
+#| label: tbl-anchor-class
+#| tbl-cap: "Entitlement ward class composition in 2015 (per cent of national members)"
+t_anchor_class()
+```
+
+*Note.* Class I and class III are gated; class II is held out. *Source:* DJSN published composition; BPJS Kesehatan Sample Data, regular sample.
+
+```{r}
+#| label: fig-anchor-class
+#| fig-cap: "**The sample holds too many class I and class II members and too few class III members.** Entitlement ward class composition of JKN membership in 2015, published against the weighted share of the sample. Companion: @tbl-anchor-class. Source: DJSN published composition; BPJS Kesehatan Sample Data, regular sample."
+#| fig-width: 8
+#| fig-height: 4.4
+f_anchor_class()
+```
+
+**Referral outpatient visits in the sample fall short of the published national series in every year, and the referral inpatient count crosses the published series.** The weighted referral outpatient count lies `r N$ut_rjtl_lo$text` to `r N$ut_rjtl_hi$text` below the published count in each of nine years, with a gap of `r N$ut_rjtl15$text` in 2015, the only gated year (@tbl-anchor-util, @fig-anchor-util). The referral inpatient count lies above the published series by about `r N$ut_ritl15$text` in 2015, crosses the published series in 2017 and lies `r N$ut_ritl_lo$text` to `r N$ut_ritl_hi$text` below the published series from 2020. The held-out inpatient value for 2015 would have passed. The two settings are counted differently: an outpatient visit is one claim line, so an under-count of one seventh is plausible, whereas inpatient episodes are rarer and more completely captured.
+
+```{r}
+#| label: tbl-anchor-util
+#| tbl-cap: "National referral visits, published against weighted counts of the sample (visits)"
+t_anchor_util()
+```
+
+*Note.* RJTL is referral outpatient and RITL is referral inpatient. *Source:* DJSN published visit counts; BPJS Kesehatan Sample Data, regular sample.
+
+```{r}
+#| label: fig-anchor-util
+#| fig-cap: "**Referral outpatient volume in the sample falls short of the published national series in every year.** Relative gap between the weighted visit count of the sample and the DJSN published visit count, by setting. Companion: @tbl-anchor-util. Source: DJSN published visit counts; BPJS Kesehatan Sample Data, regular sample."
+#| fig-width: 8
+#| fig-height: 5.2
+f_anchor_util()
+```
+
+**Visits per member in the sample are about a fifth below the published rate, with a shortfall in every comparison.** The weighted visits per weighted member lie `r N$rate_gap_lo$text` to `r N$rate_gap_hi$text` below the published national rate, and the six values span only `r N$rate_gap_span$text` percentage points (@tbl-anchor-rate, @fig-anchor-rate). If the weights were uniformly too large, membership and visits would be inflated by the same factor and the ratio would stay the same, but the sample ratio differs from the published ratio. The roster is about a tenth too large and the visit count about a seventh too small, so the rate is about a fifth too low. Nothing in the pattern varies by year, by setting or by direction of change: the scale of the sample is displaced, not distorted.
+
+```{r}
+#| label: tbl-anchor-rate
+#| tbl-cap: "Visits per 1,000 members, published against the sample (visits per 1,000 members)"
+t_anchor_rate()
+```
+
+*Note.* The band of the gate applies to the gated years. *Source:* DJSN published rates; BPJS Kesehatan Sample Data, regular sample.
+
+```{r}
+#| label: fig-anchor-rate
+#| fig-cap: "**Visits per member in the sample fall short of the published national rate in every comparison.** Gap between the weighted visits per weighted member of the sample and the published national rate, by setting and year. Dashed lines mark the band applied to the gated values. Companion: @tbl-anchor-rate. Source: DJSN published rates; BPJS Kesehatan Sample Data, regular sample."
+#| fig-width: 8
+#| fig-height: 5
+f_anchor_rate()
+```
+
+## What each number can bear
+
+**The gate sets interpretation rules for every class of number in the paper, and later chapters apply the rules.** Weighted counts of patients, claims, episodes and rupiah reflect only the scale of the sample. The counts indicate orders of magnitude, with measures derived from claim volume understated by about a fifth. Annual rates divide a weighted count by the year's published membership, so the numerator is on the scale of the sample and the denominator is on the national scale. Annual rates support comparisons between years, but do not give national levels. Rates by province, island and membership segment are cumulative over the ten years and use the weighted roster of the sample as the denominator, so numerator and denominator share a scale. Comparisons inside the sample carry no displacement, and the findings rest on ratios between provinces, segments, years and diagnostic groups. The available published membership series ends in 2023, and the analysis records have no source for the `r N$mem24$text` members used for 2024. A rate for 2024 is therefore reported with the denominator named as unsourced, and a defensible level for the latest year should be taken from 2023 and the direction of travel. @tbl-reading sets out how to interpret the estimates.
+
+```{r}
+#| label: tbl-reading
+#| tbl-cap: "What each class of number in the paper can bear (reading rules derived from the anchor gate)"
+t_reading()
+```
+
+*Note.* The interpretation follows from the anchor gate and applies without adjustment across the exhibits. *Source:* this study.

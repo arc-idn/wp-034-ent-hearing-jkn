@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this paper, its code or its tables, please cite the working paper as below."
+type: software
+title: "Ear, nose and throat disease in Indonesia’s health insurance, 2015-2024"
+version: "1"
+date-released: 2026-11-29
+url: "https://arcinstitute.or.id/working-papers/34/"
+repository-code: "https://github.com/arc-idn/wp-034-ent-hearing-jkn"
+license:
+  - CC-BY-4.0
+  - MIT
+authors:
+  - name: "ARC Research Center, Non-Communicable Diseases"
+abstract: "Ear, nose and throat (ENT) disease is common, and hearing loss alone affects about one person in five worldwide (GBD 2019 Hearing Loss Collaborators, 2021; Monasta et al., 2012). The national health insurance scheme, Jaminan Kesehatan Nasional (JKN), pays for most ear, nose and throat care in Indonesia. Little is known from JKN claims about the number of members served, the conditions that bring members to care, the surgery the scheme pays for, the cost of care or the equality of access between members and between provinces. The analysis used JKN claims from 2015 to 2024 to describe ear, nose and throat disease. Eight questions covered the size and trend of the served population, patient profile and geography, the pathway into care, the main conditions, surgery, hospital stay and comorbidity, cost, and inequality."
+keywords:
+  - "JKN Services"
+  - "CSOM"
+  - "tonsillectomy"
+  - "sinusitis"
+  - "vertigo"
+  - "JKN claims"
+  - "equity"
+  - "anchor gate"
+  - "Kakwani index"
+preferred-citation:
+  type: report
+  title: "Ear, nose and throat disease in Indonesia’s health insurance, 2015-2024"
+  authors:
+    - name: "ARC Research Center, Non-Communicable Diseases"
+  institution:
+    name: "ARC Institute"
+  collection-title: "ARC Working Papers"
+  number: "34"
+  volume: 1
+  issue: "2"
+  version: "1"
+  year: 2026
+  month: 11
+  date-published: 2026-11-29
+  url: "https://arcinstitute.or.id/working-papers/34/"
+  license: CC-BY-4.0
